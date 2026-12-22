@@ -1,0 +1,410 @@
+@charset "utf-8";
+
+/* ========================================
+   After Effects 상세 페이지
+======================================== */
+
+/* 컨테이너 */
+
+.after-effects-page .container {
+    width: min(1530px, 92%);
+    margin: 0 auto;
+}
+
+
+/* 작품 전체 영역 */
+
+.after-effects-page #After-Effects {
+    margin-bottom: 120px;
+}
+
+
+/* 카테고리 제목 */
+
+.after-effects-page #After-Effects > h2 {
+    font-size: 60px;
+    font-weight: 500;
+    padding: 60px 0 50px;
+}
+
+
+/* ========================================
+   영상 2열 배치
+======================================== */
+
+.after-effects-page .motion-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 40px;
+
+    width: 100%;
+}
+
+
+/* 개별 작품 */
+
+.after-effects-page .motion-item {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   영상 박스
+======================================== */
+
+.after-effects-page .motion-frame {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+
+    background-color: #ffffff10;
+}
+
+
+/* 영상 16:9 비율 */
+
+.after-effects-page .motion-video {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background-color: #101318;
+
+    border-radius: 8px;
+}
+
+
+/* 유튜브 영상 */
+
+.after-effects-page .motion-video iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+
+/* ========================================
+   작품 설명 영역
+======================================== */
+
+.after-effects-page .motion-info {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    margin-top: 25px;
+
+    padding: 0 5px;
+}
+
+
+/* 카테고리 및 작품 번호 */
+
+.after-effects-page .motion-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+
+/* 영문 카테고리 */
+
+.after-effects-page .motion-category {
+    font-size: 15px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    color: var(--main-color);
+}
+
+
+/* 작품 번호 */
+
+.after-effects-page .motion-number {
+    font-size: 16px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    color: var(--main-color);
+}
+
+
+/* 작품명 */
+
+.after-effects-page .motion-info h3 {
+    font-size: 24px;
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+
+    color: var(--text-color);
+
+    margin-bottom: 15px;
+}
+
+
+/* 작품 기획 의도 */
+
+.after-effects-page .motion-description {
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: var(--main-color);
+
+    word-break: keep-all;
+
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   사용 효과 태그
+======================================== */
+
+.after-effects-page .effect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: auto;
+}
+
+
+/* 개별 태그 */
+
+.after-effects-page .effect-tags > span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 8px 16px;
+
+    border: 1px solid #263b5530;
+    border-radius: 30px;
+
+    background-color: #ffffff25;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    letter-spacing: 0.3px;
+
+    color: var(--main-color);
+}
+
+
+/* ========================================
+   제작 정보
+======================================== */
+
+.after-effects-page .motion-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 20px 40px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #263b5525;
+}
+
+
+/* 개별 정보 */
+
+.after-effects-page .motion-detail > div {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+/* 항목 이름 */
+
+.after-effects-page .motion-detail dt {
+    font-size: 16px;
+    font-weight: 500;
+
+    color: var(--main-color);
+}
+
+
+/* 항목 내용 */
+
+.after-effects-page .motion-detail dd {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: var(--text-color);
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .after-effects-page #After-Effects > h2 {
+        font-size: 45px;
+    }
+
+    .after-effects-page .motion-frame {
+        padding: 10px;
+    }
+
+    .after-effects-page .motion-category {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .after-effects-page .motion-info h3 {
+        font-size: 22px;
+    }
+
+    .after-effects-page .motion-description {
+        font-size: 15px;
+    }
+
+    .after-effects-page .effect-tags {
+        gap: 8px;
+    }
+
+    .after-effects-page .effect-tags > span {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+    .after-effects-page .motion-detail {
+        gap: 15px 25px;
+    }
+
+    .after-effects-page .motion-detail dt,
+    .after-effects-page .motion-detail dd {
+        font-size: 15px;
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 760px) {
+
+    .after-effects-page header > h1 {
+        font-size: 65px;
+        padding: 40px 0;
+        letter-spacing: 4px;
+    }
+
+    .after-effects-page #After-Effects > h2 {
+        font-size: 32px;
+        padding: 30px 0;
+        gap: 12px;
+    }
+
+
+    /* 영상 1열 배치 */
+
+    .after-effects-page .motion-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+
+    /* 영상 박스 */
+
+    .after-effects-page .motion-frame {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+
+    /* 작품 설명 */
+
+    .after-effects-page .motion-info {
+        margin-top: 20px;
+    }
+
+    .after-effects-page .motion-category {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .after-effects-page .motion-number {
+        font-size: 14px;
+    }
+
+    .after-effects-page .motion-info h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .after-effects-page .motion-description {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+
+    /* 사용 효과 태그 */
+
+    .after-effects-page .effect-tags {
+        gap: 8px;
+    }
+
+    .after-effects-page .effect-tags > span {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+
+    /* 제작 정보 */
+
+    .after-effects-page .motion-detail {
+        margin-top: 20px;
+        padding-top: 15px;
+
+        gap: 15px 25px;
+    }
+
+    .after-effects-page .motion-detail > div {
+        gap: 10px;
+    }
+
+    .after-effects-page .motion-detail dt,
+    .after-effects-page .motion-detail dd {
+        font-size: 14px;
+    }
+
+}

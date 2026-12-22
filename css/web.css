@@ -1,0 +1,677 @@
+@charset "utf-8";
+
+/* ========================================
+   Web 상세 페이지
+======================================== */
+
+/* 컨테이너 */
+
+.web-page .container {
+    width: min(1530px, 92%);
+    margin: 0 auto;
+}
+
+
+/* 작품 영역 */
+
+.web-page #Web {
+    margin-bottom: 120px;
+}
+
+
+/* 카테고리 제목 */
+
+.web-page #Web > h2 {
+    font-size: 60px;
+    font-weight: 500;
+    padding: 60px 0 50px;
+}
+
+
+/* ========================================
+   프로젝트 전체 배치
+======================================== */
+
+.web-page .web-project {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 3fr) minmax(0, 2fr);
+
+    align-items: center;
+
+    gap: 40px;
+}
+
+
+/* 프로젝트 간격 */
+
+.web-page .web-project + .web-project {
+    margin-top: 120px;
+
+    padding-top: 60px;
+
+    border-top: 1px solid #263b5530;
+}
+
+
+/* 짝수 번째 프로젝트 좌우 반전 */
+
+.web-page .web-project:nth-of-type(even) {
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.web-page .web-project:nth-of-type(even) .web-mockup {
+    order: 2;
+}
+
+.web-page .web-project:nth-of-type(even) .web-info {
+    order: 1;
+}
+
+
+/* ========================================
+   홈페이지 목업 외부 박스
+======================================== */
+
+.web-page .web-mockup {
+    width: 100%;
+    min-width: 0;
+
+    padding: 20px;
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+
+    background-color: #ffffff10;
+}
+
+
+/* ========================================
+   브라우저 디자인
+======================================== */
+
+.web-page .browser-window {
+    width: 100%;
+
+    overflow: hidden;
+
+    border: 1px solid #263b5520;
+    border-radius: 12px;
+
+    background-color: #fff;
+}
+
+
+/* 브라우저 상단 바 */
+
+.web-page .browser-header {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 48px;
+
+    background-color: #e6e9ed;
+
+    border-bottom: 1px solid #263b5515;
+}
+
+
+/* 브라우저 버튼 */
+
+.web-page .browser-dots {
+    position: absolute;
+
+    left: 18px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.web-page .browser-dots span {
+    display: block;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+}
+
+
+/* 빨간색 */
+
+.web-page .browser-dots span:nth-child(1) {
+    background-color: #e69b97;
+}
+
+
+/* 노란색 */
+
+.web-page .browser-dots span:nth-child(2) {
+    background-color: #e4c587;
+}
+
+
+/* 초록색 */
+
+.web-page .browser-dots span:nth-child(3) {
+    background-color: #94bfa2;
+}
+
+
+/* 브라우저 주소 영역 */
+
+.web-page .browser-address {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 55%;
+    height: 27px;
+
+    border-radius: 6px;
+
+    background-color: #ffffff90;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+
+    color: #64748b;
+}
+
+
+/* ========================================
+   홈페이지 이미지 영역
+======================================== */
+
+.web-page .browser-screen {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background-color: #f3f4f6;
+}
+
+
+/* 홈페이지 캡처 이미지 */
+
+.web-page .browser-screen > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: top center;
+
+    border-radius: 0;
+
+    transition: transform 0.5s;
+}
+
+.web-page .browser-screen > img[hidden] {
+    display: none;
+}
+
+
+/* 홈페이지 이미지 호버 */
+
+.web-page .browser-screen:hover > img {
+    transform: scale(1.03);
+}
+
+
+/* ========================================
+   홈페이지 실제 미리보기
+======================================== */
+
+.web-page .live-preview iframe {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 1920px;
+    height: 1080px;
+
+    border: none;
+
+    transform-origin: top left;
+
+}
+
+
+/* ========================================
+   이미지 미등록 영역
+======================================== */
+
+.web-page .web-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #e6e9ed;
+}
+
+.web-page .web-placeholder[hidden] {
+    display: none;
+}
+
+.web-page .web-placeholder strong {
+    font-size: clamp(36px, 5vw, 80px);
+    font-weight: 800;
+    font-style: italic;
+
+    letter-spacing: -3px;
+
+    color: #263b5570;
+}
+
+.web-page .web-placeholder span {
+    font-size: 14px;
+    font-weight: 400;
+
+    letter-spacing: 3px;
+
+    color: var(--main-color);
+}
+
+
+/* ========================================
+   프로젝트 설명 영역
+======================================== */
+
+.web-page .web-info {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0 25px;
+}
+
+
+/* 프로젝트 번호 */
+
+.web-page .project-number {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    color: var(--main-color);
+}
+
+
+/* 프로젝트 제목 */
+
+.web-page .web-info h3 {
+    font-size: 32px;
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+
+    color: var(--text-color);
+
+    margin-bottom: 12px;
+}
+
+
+/* 프로젝트 분류 */
+
+.web-page .project-category {
+    font-size: 16px;
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+
+    color: var(--main-color);
+}
+
+
+/* 구분선 */
+
+.web-page .project-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 25px 0;
+
+    background-color: #263b5530;
+}
+
+
+/* 프로젝트 기획 의도 */
+
+.web-page .project-description {
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: var(--text-color);
+
+    word-break: keep-all;
+}
+
+
+/* ========================================
+   사용 기술 태그
+======================================== */
+
+.web-page .web-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.web-page .web-tags > span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 8px 16px;
+
+    border: 1px solid #263b5530;
+    border-radius: 30px;
+
+    background-color: #ffffff25;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    letter-spacing: 0.3px;
+
+    color: var(--main-color);
+}
+
+
+/* ========================================
+   프로젝트 상세 정보
+======================================== */
+
+.web-page .web-detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin-top: 30px;
+}
+
+.web-page .web-detail > div {
+    display: grid;
+
+    grid-template-columns: 100px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 15px;
+}
+
+.web-page .web-detail dt {
+    font-size: 16px;
+    font-weight: 500;
+
+    color: var(--main-color);
+}
+
+.web-page .web-detail dd {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: var(--text-color);
+
+    word-break: keep-all;
+}
+
+
+/* ========================================
+   홈페이지 이동 버튼
+======================================== */
+
+.web-page .website-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 190px;
+    height: 50px;
+
+    margin-top: 35px;
+
+    border-radius: 8px;
+
+    background-color: #e0e6ee;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    color: var(--main-color);
+
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+}
+
+
+/* 버튼 화살표 */
+
+.web-page .website-button::after {
+    content: "↗";
+
+    margin-left: 12px;
+
+    font-size: 18px;
+
+    color: var(--point-color);
+
+    transition:
+        transform 0.3s,
+        color 0.3s;
+}
+
+
+/* 버튼 호버 */
+
+.web-page .website-button[href]:hover {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+.web-page .website-button[href]:hover::after {
+    transform: translate(4px, -4px);
+
+    color: #a9c7e8;
+}
+
+
+/* 홈페이지 주소 미등록 상태 */
+
+.web-page .website-button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: default;
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .web-page #Web > h2 {
+        font-size: 45px;
+    }
+
+    .web-page .web-project {
+        gap: 30px;
+    }
+
+    .web-page .web-info {
+        padding: 0;
+    }
+
+    .web-page .web-mockup {
+        padding: 12px;
+    }
+
+    .web-page .web-info h3 {
+        font-size: 26px;
+    }
+
+    .web-page .project-description {
+        font-size: 15px;
+    }
+
+    .web-page .web-detail > div {
+        grid-template-columns: 85px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .web-page .web-detail dt,
+    .web-page .web-detail dd {
+        font-size: 15px;
+    }
+
+    .web-page .web-tags {
+        gap: 8px;
+    }
+
+    .web-page .web-tags > span {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 760px) {
+
+    .web-page header > h1 {
+        font-size: 65px;
+        padding: 40px 0;
+        letter-spacing: 4px;
+    }
+
+    .web-page #Web > h2 {
+        font-size: 32px;
+        padding: 30px 0;
+        gap: 12px;
+    }
+
+
+    /* 프로젝트 세로 배치 */
+
+    .web-page .web-project,
+    .web-page .web-project:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .web-page .web-project:nth-of-type(even) .web-mockup {
+        order: 0;
+    }
+
+    .web-page .web-project:nth-of-type(even) .web-info {
+        order: 1;
+    }
+
+    .web-page .web-project + .web-project {
+        margin-top: 80px;
+        padding-top: 40px;
+    }
+
+
+    /* 목업 */
+
+    .web-page .web-mockup {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .web-page .browser-header {
+        height: 35px;
+    }
+
+    .web-page .browser-dots {
+        left: 10px;
+        gap: 4px;
+    }
+
+    .web-page .browser-dots span {
+        width: 7px;
+        height: 7px;
+    }
+
+    .web-page .browser-address {
+        height: 21px;
+        font-size: 11px;
+    }
+
+
+    /* 프로젝트 설명 */
+
+    .web-page .project-number {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .web-page .web-info h3 {
+        font-size: 24px;
+    }
+
+    .web-page .project-category {
+        font-size: 14px;
+    }
+
+    .web-page .project-line {
+        margin: 20px 0;
+    }
+
+    .web-page .project-description {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .web-page .web-detail {
+        margin-top: 25px;
+    }
+
+    .web-page .website-button {
+        width: 180px;
+        height: 46px;
+        margin-top: 30px;
+    }
+
+}

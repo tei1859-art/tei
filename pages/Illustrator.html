@@ -4,32 +4,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Illustrator 일러스트레이터</title>
+    <title>Illustrator | Portfolio</title>
 
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/illustrator.css">
     <link rel="icon" href="../image/favicon.svg">
-    <script src="../js/scrips.js" defer></script>
-    
 </head>
 
-<body>
+<body class="illustrator-page">
 
     <div class="container" id="top">
 
         <header>
+
             <h1>
                 <a href="../index.html">Portfolio</a>
             </h1>
-
 
         </header>
 
         <main>
 
             <section id="Illustrator">
-                <h2>Illustrator</h2>
 
+                <h2>
+                    <span class="title-line left"></span>
+                    Illustrator
+                    <span class="title-line right"></span>
+                </h2>
 
+                <ul>
+
+                    <!-- 작품 01 -->
+
+                    <li>
+
+                        <button type="button" class="img-wrap"
+                            data-type="Book Cover Design"
+                            data-desc="직설적인 타이포그래피와 부드러운 색상의 대비를 활용하여 책의 메시지를 시각적으로 표현했습니다. 입체적인 글자 배치를 통해 제목의 주목도를 높이고자 했습니다."
+                            data-tool="Adobe Illustrator"
+                            data-period="3일"
+                            data-credit="100%">
+
+                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
+                                alt="정중하지만 직설적으로">
+
+                        </button>
+
+                        <span>정중하지만 직설적으로</span>
+
+                    </li>
+
+                    <!-- 작품 02 -->
+
+                    <li>
+
+                        <button type="button" class="img-wrap"
+                            data-type="Logo Design"
+                            data-desc="브랜드의 정체성을 간결한 형태와 색상으로 표현한 로고 디자인입니다."
+                            data-tool="Adobe Illustrator"
+                            data-period="2일"
+                            data-credit="100%">
+
+                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
+                                alt="로고 디자인">
+
+                        </button>
+
+                        <span>작품명</span>
+
+                    </li>
+
+                    <!-- 작품 03 -->
+
+                    <li>
+
+                        <button type="button" class="img-wrap"
+                            data-type="Character Design"
+                            data-desc="친근한 인상을 전달하기 위해 부드러운 곡선과 밝은 색상을 활용한 캐릭터 디자인입니다."
+                            data-tool="Adobe Illustrator"
+                            data-period="3일"
+                            data-credit="100%">
+
+                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
+                                alt="캐릭터 디자인">
+
+                        </button>
+
+                        <span>작품명</span>
+
+                    </li>
+
+                    <!-- 작품 04 -->
+
+                    <li>
+
+                        <button type="button" class="img-wrap"
+                            data-type="Package Design"
+                            data-desc="제품의 특징과 브랜드 이미지를 효과적으로 전달하기 위해 구성한 패키지 디자인입니다."
+                            data-tool="Adobe Illustrator"
+                            data-period="4일"
+                            data-credit="100%">
+
+                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
+                                alt="패키지 디자인">
+
+                        </button>
+
+                        <span>작품명</span>
+
+                    </li>
+
+                    <!-- 작품 05 -->
+
+                    <li>
+
+                        <button type="button" class="img-wrap"
+                            data-type="Graphic Design"
+                            data-desc="다양한 도형과 색상의 조합을 통해 시각적인 리듬감과 균형을 표현했습니다."
+                            data-tool="Adobe Illustrator"
+                            data-period="2일"
+                            data-credit="100%">
+
+                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
+                                alt="그래픽 디자인">
+
+                        </button>
+
+                        <span>작품명</span>
+
+                    </li>
+
+                    <!-- 작품 06 -->
+
+                    <li>
+
+                        <button type="button" class="img-wrap"
+                            data-type="Illustration"
+                            data-desc="벡터 그래픽의 특징을 활용하여 형태를 단순화하고 독창적인 분위기를 표현했습니다."
+                            data-tool="Adobe Illustrator"
+                            data-period="3일"
+                            data-credit="100%">
+
+                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
+                                alt="일러스트 디자인">
+
+                        </button>
+
+                        <span>작품명</span>
+
+                    </li>
+
+                </ul>
 
             </section>
 
@@ -39,13 +165,292 @@
 
             <p>Copyright &copy; Eom. All Rights Reserved.</p>
 
-            <a href="#top" class="top-button">
+            <a href="#top" class="top-button" data-percent="0%">
                 <img src="../image/Top.svg" alt="맨 위로 이동">
             </a>
 
         </footer>
 
     </div>
+
+
+    <!-- =====================================
+         이미지 확대 팝업
+    ====================================== -->
+
+    <dialog class="image-popup" aria-labelledby="popup-title">
+
+        <button type="button" class="popup-close" aria-label="닫기">
+            ×
+        </button>
+
+        <button type="button" class="popup-prev" aria-label="이전 작품">
+        </button>
+
+
+        <div class="popup-content">
+
+            <!-- 왼쪽 작품 이미지 -->
+
+            <div class="popup-image">
+
+                <img alt="확대된 작품">
+
+            </div>
+
+
+            <!-- 오른쪽 작품 설명 -->
+
+            <div class="popup-info" aria-live="polite">
+
+                <p class="popup-category"></p>
+
+                <h3 id="popup-title"></h3>
+
+                <div class="popup-line"></div>
+
+                <p class="popup-description"></p>
+
+                <dl class="popup-detail">
+
+                    <div>
+                        <dt>사용 프로그램</dt>
+                        <dd class="popup-tool"></dd>
+                    </div>
+
+                    <div>
+                        <dt>제작 기간</dt>
+                        <dd class="popup-period"></dd>
+                    </div>
+
+                    <div>
+                        <dt>기여도</dt>
+                        <dd class="popup-credit"></dd>
+                    </div>
+
+                </dl>
+
+            </div>
+
+        </div>
+
+
+        <button type="button" class="popup-next" aria-label="다음 작품">
+        </button>
+
+
+        <!-- 작품 번호 -->
+
+        <div class="popup-counter">
+
+            <span class="current">01</span>
+            <span class="slash">/</span>
+            <span class="total">06</span>
+
+        </div>
+
+    </dialog>
+
+
+    <script>
+
+        /* 카테고리 제목 장식선 */
+
+        const sectionTitle = document.querySelector("#Illustrator > h2");
+
+        requestAnimationFrame(function () {
+
+            requestAnimationFrame(function () {
+
+                sectionTitle.classList.add("title-active");
+
+            });
+
+        });
+
+
+        /* TOP 버튼 스크롤 진행률 */
+
+        const topButton = document.querySelector(".top-button");
+
+        function updateScroll() {
+
+            const scrollTop = window.scrollY;
+
+            const scrollHeight =
+                document.documentElement.scrollHeight - window.innerHeight;
+
+            let percent = 0;
+
+            if (scrollHeight > 0) {
+
+                percent = Math.round(scrollTop / scrollHeight * 100);
+
+            }
+
+            percent = Math.max(0, Math.min(100, percent));
+
+            topButton.style.setProperty("--progress", percent + "%");
+
+            topButton.dataset.percent = percent + "%";
+
+        }
+
+        window.addEventListener("scroll", updateScroll);
+        window.addEventListener("resize", updateScroll);
+        window.addEventListener("load", updateScroll);
+
+        updateScroll();
+
+
+        /* =====================================
+           작품 확대 팝업
+        ====================================== */
+
+        const works = document.querySelectorAll("#Illustrator .img-wrap");
+
+        const popup = document.querySelector(".image-popup");
+
+        const photo = popup.querySelector(".popup-image img");
+        const title = popup.querySelector("#popup-title");
+        const type = popup.querySelector(".popup-category");
+        const desc = popup.querySelector(".popup-description");
+        const tool = popup.querySelector(".popup-tool");
+        const period = popup.querySelector(".popup-period");
+        const credit = popup.querySelector(".popup-credit");
+
+        const closeButton = popup.querySelector(".popup-close");
+        const prevButton = popup.querySelector(".popup-prev");
+        const nextButton = popup.querySelector(".popup-next");
+
+        const current = popup.querySelector(".current");
+        const total = popup.querySelector(".total");
+
+        let index = 0;
+
+
+        /* 전체 작품 개수 */
+
+        total.textContent = String(works.length).padStart(2, "0");
+
+        prevButton.hidden = works.length <= 1;
+        nextButton.hidden = works.length <= 1;
+
+
+        /* 이미지 및 작품 설명 변경 */
+
+        function showWork(n) {
+
+            index = (n + works.length) % works.length;
+
+            const work = works[index];
+
+            const img = work.querySelector("img");
+
+            photo.src = img.src;
+            photo.alt = img.alt;
+
+            title.textContent = work.nextElementSibling.textContent.trim();
+
+            type.textContent = work.dataset.type;
+            desc.textContent = work.dataset.desc;
+            tool.textContent = work.dataset.tool;
+            period.textContent = work.dataset.period;
+            credit.textContent = work.dataset.credit;
+
+            current.textContent = String(index + 1).padStart(2, "0");
+
+            popup.querySelector(".popup-content").scrollTop = 0;
+            popup.querySelector(".popup-info").scrollTop = 0;
+
+        }
+
+
+        /* 작품 클릭 */
+
+        works.forEach(function (work, i) {
+
+            work.addEventListener("click", function () {
+
+                showWork(i);
+
+                popup.showModal();
+
+                document.body.classList.add("popup-open");
+
+            });
+
+        });
+
+
+        /* 이전 작품 */
+
+        prevButton.addEventListener("click", function () {
+
+            showWork(index - 1);
+
+        });
+
+
+        /* 다음 작품 */
+
+        nextButton.addEventListener("click", function () {
+
+            showWork(index + 1);
+
+        });
+
+
+        /* 닫기 버튼 */
+
+        closeButton.addEventListener("click", function () {
+
+            popup.close();
+
+        });
+
+
+        /* 배경 클릭 시 닫기 */
+
+        popup.addEventListener("click", function (event) {
+
+            if (event.target === popup) {
+
+                popup.close();
+
+            }
+
+        });
+
+
+        /* 팝업 종료 */
+
+        popup.addEventListener("close", function () {
+
+            document.body.classList.remove("popup-open");
+
+        });
+
+
+        /* 키보드 좌우 이동 */
+
+        popup.addEventListener("keydown", function (event) {
+
+            if (event.key === "ArrowLeft") {
+
+                showWork(index - 1);
+
+            }
+
+            if (event.key === "ArrowRight") {
+
+                showWork(index + 1);
+
+            }
+
+        });
+
+    </script>
 
 </body>
 

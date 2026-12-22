@@ -1,0 +1,389 @@
+@charset "utf-8";
+
+/* ========================================
+   Illustrator 상세 페이지
+======================================== */
+
+/* 컨테이너 */
+
+.illustrator-page .container {
+    width: min(1530px, 92%);
+    margin: 0 auto;
+}
+
+
+/* 작품 영역 */
+
+.illustrator-page #Illustrator {
+    margin-bottom: 120px;
+}
+
+
+/* 카테고리 제목 */
+
+.illustrator-page #Illustrator > h2 {
+    font-size: 60px;
+    font-weight: 500;
+    padding: 60px 0 50px;
+}
+
+
+/* 작품 3열 배치 */
+
+.illustrator-page #Illustrator > ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+}
+
+
+/* 개별 작품 */
+
+.illustrator-page #Illustrator > ul > li {
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+}
+
+
+/* 이미지 영역 */
+
+.illustrator-page #Illustrator .img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    padding: 20px;
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+
+    background-color: #ffffff10;
+
+    font-family: inherit;
+
+    overflow: hidden;
+}
+
+
+/* 작품 이미지 */
+
+.illustrator-page #Illustrator .img-wrap > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 4px;
+}
+
+
+/* 작품명 */
+
+.illustrator-page #Illustrator > ul > li > span {
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--text-color);
+}
+
+
+/* ========================================
+   작품 확대 팝업
+======================================== */
+
+/* 이미지 및 설명 전체 영역 */
+
+.illustrator-page .popup-content {
+    display: grid;
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    align-items: center;
+
+    width: min(1530px, calc(100% - 240px));
+    max-height: 85vh;
+
+    gap: 60px;
+}
+
+
+/* 왼쪽 이미지 영역 */
+
+.illustrator-page .popup-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 85vh;
+
+    min-width: 0;
+}
+
+
+/* 확대 이미지 */
+
+.illustrator-page .popup-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 4px;
+}
+
+
+/* ========================================
+   오른쪽 작품 설명
+======================================== */
+
+.illustrator-page .popup-info {
+    width: 100%;
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    color: #fff;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+
+/* 영문 카테고리 */
+
+.illustrator-page .popup-category {
+    font-size: 16px;
+    font-weight: 400;
+
+    letter-spacing: 3px;
+
+    color: #a9c7e8;
+
+    margin-bottom: 15px;
+}
+
+
+/* 작품 제목 */
+
+.illustrator-page #popup-title {
+    font-size: 36px;
+    font-weight: 500;
+
+    line-height: 1.4;
+    letter-spacing: -1px;
+
+    color: #fff;
+}
+
+
+/* 구분선 */
+
+.illustrator-page .popup-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 30px 0;
+
+    background-color: #ffffff35;
+}
+
+
+/* 작품 설명 */
+
+.illustrator-page .popup-description {
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.9;
+    letter-spacing: -0.3px;
+
+    color: #e0e6ee;
+
+    white-space: pre-line;
+}
+
+
+/* ========================================
+   작품 상세 정보
+======================================== */
+
+.illustrator-page .popup-detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin-top: 45px;
+}
+
+.illustrator-page .popup-detail > div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: start;
+
+    gap: 15px;
+}
+
+
+/* 항목 이름 */
+
+.illustrator-page .popup-detail dt {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #a9c7e8;
+}
+
+
+/* 항목 내용 */
+
+.illustrator-page .popup-detail dd {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #fff;
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .illustrator-page #Illustrator > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .illustrator-page #Illustrator > h2 {
+        font-size: 45px;
+    }
+
+    .illustrator-page .popup-content {
+        width: calc(100% - 160px);
+        gap: 30px;
+    }
+
+    .illustrator-page #popup-title {
+        font-size: 28px;
+    }
+
+    .illustrator-page .popup-description {
+        font-size: 16px;
+    }
+
+    .illustrator-page .popup-detail > div {
+        grid-template-columns: 95px 1fr;
+        gap: 10px;
+    }
+
+    .illustrator-page .popup-prev {
+        left: 10px;
+    }
+
+    .illustrator-page .popup-next {
+        right: 10px;
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 760px) {
+
+    .illustrator-page header > h1 {
+        font-size: 65px;
+        padding: 40px 0;
+        letter-spacing: 4px;
+    }
+
+    .illustrator-page #Illustrator > h2 {
+        font-size: 32px;
+        padding: 30px 0;
+        gap: 12px;
+    }
+
+    .illustrator-page #Illustrator > ul {
+        grid-template-columns: 1fr;
+    }
+
+    .illustrator-page #Illustrator > ul > li > span {
+        font-size: 20px;
+    }
+
+
+    /* 모바일 팝업 */
+
+    .illustrator-page .popup-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: calc(100% - 100px);
+        max-height: 80vh;
+
+        gap: 30px;
+
+        overflow-y: auto;
+    }
+
+    .illustrator-page .popup-image {
+        height: 45vh;
+        flex-shrink: 0;
+    }
+
+    .illustrator-page .popup-info {
+        max-height: none;
+        overflow: visible;
+
+        padding-bottom: 30px;
+    }
+
+    .illustrator-page .popup-category {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .illustrator-page #popup-title {
+        font-size: 24px;
+    }
+
+    .illustrator-page .popup-description {
+        font-size: 15px;
+    }
+
+    .illustrator-page .popup-line {
+        margin: 20px 0;
+    }
+
+    .illustrator-page .popup-detail {
+        margin-top: 30px;
+        gap: 15px;
+    }
+
+    .illustrator-page .popup-detail > div {
+        grid-template-columns: 90px 1fr;
+    }
+
+    .illustrator-page .popup-detail dt,
+    .illustrator-page .popup-detail dd {
+        font-size: 14px;
+    }
+
+    .illustrator-page .popup-prev,
+    .illustrator-page .popup-next {
+        width: 35px;
+        height: 35px;
+    }
+
+    .illustrator-page .popup-close {
+        top: 10px;
+        right: 20px;
+    }
+
+}

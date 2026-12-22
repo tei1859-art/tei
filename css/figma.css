@@ -1,0 +1,657 @@
+@charset "utf-8";
+
+/* ========================================
+   Figma 상세 페이지
+======================================== */
+
+/* 컨테이너 */
+
+.figma-page .container {
+    width: min(1530px, 92%);
+    margin: 0 auto;
+}
+
+
+/* 작품 영역 */
+
+.figma-page #Figma {
+    margin-bottom: 120px;
+}
+
+
+/* 카테고리 제목 */
+
+.figma-page #Figma > h2 {
+    font-size: 60px;
+    font-weight: 500;
+    padding: 60px 0 50px;
+}
+
+
+/* ========================================
+   프로젝트 전체 영역
+======================================== */
+
+.figma-page .figma-project {
+    width: 100%;
+}
+
+
+/* 프로젝트 간격 */
+
+.figma-page .figma-project + .figma-project {
+    margin-top: 120px;
+    padding-top: 60px;
+    border-top: 1px solid #263b5530;
+}
+
+
+/* ========================================
+   프로젝트 상단 설명
+======================================== */
+
+.figma-page .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 60px;
+
+    margin-bottom: 40px;
+}
+
+
+/* 프로젝트 설명 영역 */
+
+.figma-page .project-info {
+    max-width: 900px;
+}
+
+
+/* 프로젝트 번호 */
+
+.figma-page .project-number {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    color: var(--main-color);
+
+    margin-bottom: 15px;
+}
+
+
+/* 프로젝트명 */
+
+.figma-page .project-info h3 {
+    font-size: 30px;
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+
+    color: var(--text-color);
+
+    margin-bottom: 15px;
+}
+
+
+/* 프로젝트 기획 의도 */
+
+.figma-page .project-info p {
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: var(--main-color);
+
+    word-break: keep-all;
+}
+
+
+/* ========================================
+   프로토타입 버튼
+======================================== */
+
+.figma-page .prototype-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 200px;
+    height: 50px;
+
+    border-radius: 8px;
+
+    background-color: #e0e6ee;
+
+    color: var(--main-color);
+
+    font-size: 16px;
+    font-weight: 500;
+
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+}
+
+
+/* 프로토타입 버튼 화살표 */
+
+.figma-page .prototype-button::after {
+    content: "↗";
+
+    margin-left: 12px;
+
+    font-size: 18px;
+    color: var(--point-color);
+
+    transition:
+        transform 0.3s,
+        color 0.3s;
+}
+
+
+/* 버튼 호버 */
+
+.figma-page .prototype-button:hover {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+.figma-page .prototype-button:hover::after {
+    transform: translate(4px, -4px);
+    color: #a9c7e8;
+}
+
+
+/* ========================================
+   모바일 화면 그리드
+======================================== */
+
+.figma-page .figma-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(0, 1fr));
+
+    gap: 40px;
+
+    width: 100%;
+}
+
+
+/* 개별 화면 */
+
+.figma-page .figma-grid > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 16px;
+}
+
+
+/* 이미지 박스 */
+
+.figma-page .figma-grid .img-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: clamp(460px, 45vw, 720px);
+
+    padding: 20px;
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+
+    background-color: #ffffff10;
+
+    font-family: inherit;
+
+    overflow: hidden;
+}
+
+
+/* 모바일 화면 이미지 */
+
+.figma-page .figma-grid .img-wrap img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    object-fit: contain;
+
+    border-radius: 4px;
+}
+
+
+/* 화면명 */
+
+.figma-page .figma-grid > li > span {
+    font-size: 20px;
+    font-weight: 400;
+
+    text-align: center;
+
+    color: var(--text-color);
+}
+
+
+/* ========================================
+   확대 팝업 전체 영역
+======================================== */
+
+.figma-page .popup-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 55fr) minmax(0, 45fr);
+
+    align-items: center;
+
+    width: min(1300px, calc(100% - 240px));
+
+    max-height: 85vh;
+
+    gap: 60px;
+}
+
+
+/* 왼쪽 모바일 이미지 */
+
+.figma-page .popup-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 85vh;
+
+    min-width: 0;
+}
+
+
+/* 확대 이미지 */
+
+.figma-page .popup-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 4px;
+}
+
+
+/* ========================================
+   오른쪽 화면 설명
+======================================== */
+
+.figma-page .popup-info {
+    width: 100%;
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    color: #fff;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+
+/* 프로젝트명 */
+
+.figma-page .popup-category {
+    font-size: 16px;
+    font-weight: 400;
+
+    letter-spacing: 3px;
+
+    color: #a9c7e8;
+
+    margin-bottom: 15px;
+}
+
+
+/* 화면 제목 */
+
+.figma-page #popup-title {
+    font-size: 36px;
+    font-weight: 500;
+
+    line-height: 1.4;
+    letter-spacing: -1px;
+
+    color: #fff;
+}
+
+
+/* 구분선 */
+
+.figma-page .popup-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 30px 0;
+
+    background-color: #ffffff35;
+}
+
+
+/* 화면별 설계 의도 */
+
+.figma-page .popup-description {
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.9;
+    letter-spacing: -0.3px;
+
+    color: #e0e6ee;
+
+    white-space: pre-line;
+}
+
+
+/* ========================================
+   프로젝트 상세 정보
+======================================== */
+
+.figma-page .popup-detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin-top: 45px;
+}
+
+.figma-page .popup-detail > div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: start;
+
+    gap: 15px;
+}
+
+
+/* 항목 이름 */
+
+.figma-page .popup-detail dt {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #a9c7e8;
+}
+
+
+/* 항목 내용 */
+
+.figma-page .popup-detail dd {
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #fff;
+}
+
+
+/* ========================================
+   팝업 내부 프로토타입 버튼
+======================================== */
+
+.figma-page .popup-prototype {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 200px;
+    height: 50px;
+
+    margin-top: 40px;
+
+    border: 1px solid #ffffff60;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    color: #fff;
+
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+}
+
+.figma-page .popup-prototype::after {
+    content: "↗";
+
+    margin-left: 12px;
+
+    font-size: 18px;
+
+    transition: transform 0.3s;
+}
+
+.figma-page .popup-prototype:hover {
+    background-color: #e0e6ee;
+    color: var(--main-color);
+}
+
+.figma-page .popup-prototype:hover::after {
+    transform: translate(4px, -4px);
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .figma-page #Figma > h2 {
+        font-size: 45px;
+    }
+
+    .figma-page .project-header {
+        gap: 30px;
+    }
+
+    .figma-page .project-info h3 {
+        font-size: 26px;
+    }
+
+    .figma-page .figma-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .figma-page .figma-grid .img-wrap {
+        height: 600px;
+    }
+
+    .figma-page .popup-content {
+        width: calc(100% - 160px);
+        gap: 30px;
+    }
+
+    .figma-page #popup-title {
+        font-size: 28px;
+    }
+
+    .figma-page .popup-description {
+        font-size: 16px;
+    }
+
+    .figma-page .popup-detail > div {
+        grid-template-columns: 95px 1fr;
+        gap: 10px;
+    }
+
+    .figma-page .popup-prev {
+        left: 10px;
+    }
+
+    .figma-page .popup-next {
+        right: 10px;
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 760px) {
+
+    .figma-page header > h1 {
+        font-size: 65px;
+        padding: 40px 0;
+        letter-spacing: 4px;
+    }
+
+    .figma-page #Figma > h2 {
+        font-size: 32px;
+        padding: 30px 0;
+        gap: 12px;
+    }
+
+    .figma-page .figma-project + .figma-project {
+        margin-top: 80px;
+        padding-top: 40px;
+    }
+
+
+    /* 프로젝트 설명 */
+
+    .figma-page .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 25px;
+    }
+
+    .figma-page .project-info h3 {
+        font-size: 24px;
+    }
+
+    .figma-page .project-info p {
+        font-size: 15px;
+    }
+
+    .figma-page .prototype-button {
+        width: 180px;
+        height: 46px;
+    }
+
+
+    /* 모바일 화면 목록 */
+
+    .figma-page .figma-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .figma-page .figma-grid .img-wrap {
+        height: auto;
+        aspect-ratio: 9 / 19;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .figma-page .figma-grid > li > span {
+        font-size: 15px;
+    }
+
+
+    /* 확대 팝업 */
+
+    .figma-page .popup-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        width: calc(100% - 100px);
+        max-height: 80vh;
+
+        gap: 30px;
+
+        overflow-y: auto;
+    }
+
+    .figma-page .popup-image {
+        height: 55vh;
+        flex-shrink: 0;
+    }
+
+    .figma-page .popup-info {
+        max-height: none;
+        overflow: visible;
+
+        padding-bottom: 30px;
+    }
+
+    .figma-page .popup-category {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .figma-page #popup-title {
+        font-size: 24px;
+    }
+
+    .figma-page .popup-description {
+        font-size: 15px;
+    }
+
+    .figma-page .popup-line {
+        margin: 20px 0;
+    }
+
+    .figma-page .popup-detail {
+        margin-top: 30px;
+        gap: 15px;
+    }
+
+    .figma-page .popup-detail > div {
+        grid-template-columns: 90px 1fr;
+    }
+
+    .figma-page .popup-detail dt,
+    .figma-page .popup-detail dd {
+        font-size: 14px;
+    }
+
+    .figma-page .popup-prototype {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .figma-page .popup-prev,
+    .figma-page .popup-next {
+        width: 35px;
+        height: 35px;
+    }
+
+    .figma-page .popup-close {
+        top: 10px;
+        right: 20px;
+    }
+
+}
