@@ -1,0 +1,835 @@
+@charset "utf-8";
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+@font-face {
+    font-family: "ImperialScript-Regular";
+    src: url(../font/ImperialScript-Regular.ttf);
+}
+
+
+/* 공통 색상 */
+
+:root {
+    --main-color: #263b55;
+    --point-color: #58789c;
+    --text-color: #1a1d23;
+}
+
+
+/* 기본 설정 */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: text-top;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* 배경 및 기본 폰트 */
+
+body {
+    background-color: #f3f4ef;
+    color: var(--text-color);
+    font-family: "Pretendard", sans-serif;
+    isolation: isolate;
+}
+
+
+/* 데님 카키 그라데이션 배경 */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    background-image:
+        radial-gradient(ellipse at 10% 15%,
+            #809fbf,
+            transparent 66%),
+        radial-gradient(ellipse at 90% 85%,
+            #b3b88f,
+            transparent 66%);
+    z-index: -1;
+    pointer-events: none;
+    animation: backgroundMove 20s ease-in-out infinite alternate;
+}
+
+
+/* 배경 움직임 */
+
+@keyframes backgroundMove {
+
+    0% {
+        transform: translate(-4%, -3%) scale(1);
+    }
+
+    50% {
+        transform: translate(3%, 4%) scale(1.06);
+    }
+
+    100% {
+        transform: translate(5%, -4%) scale(1.1);
+    }
+
+}
+
+
+/* 전체 컨테이너 */
+
+.container {
+    width: 1530px;
+    margin: auto;
+}
+
+
+/* 헤더 */
+
+header>h1 {
+    font-family: "ImperialScript-Regular";
+    font-size: 100px;
+    font-weight: 500;
+    text-align: center;
+    padding: 50px 0;
+    letter-spacing: 7px;
+    color: #101318;
+}
+
+header>h1>a {
+    transition: color 0.3s;
+}
+
+header>h1>a:hover {
+    color: var(--main-color);
+}
+
+
+/* ========================================
+   내비게이션
+======================================== */
+
+nav {
+    height: 60px;
+    background-color: #ffffff80;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid #cbd3dd;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #263b5508;
+}
+
+nav>ul {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-evenly;
+    font-size: 18px;
+    color: var(--text-color);
+}
+
+nav>ul>li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+
+/* 내비게이션 자간 효과 */
+
+nav a {
+    display: inline-block;
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--text-color);
+    letter-spacing: 0;
+    transition:
+        letter-spacing 0.35s ease,
+        color 0.35s ease;
+}
+
+nav a:hover {
+    color: var(--main-color);
+    letter-spacing: 0.09em;
+}
+
+
+/* 이동형 밑줄 */
+
+.nav-underline {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 0;
+    height: 2px;
+    background-color: var(--point-color);
+    border-radius: 10px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.nav-underline.show {
+    visibility: visible;
+    transition:
+        transform 0.35s ease,
+        width 0.35s ease;
+}
+
+
+/* 메뉴에서 마우스가 벗어나면 밑줄 제거 */
+
+nav>ul:not(:has(a:hover)) .nav-underline {
+    visibility: hidden;
+}
+
+
+/* 스크롤 내비게이션 고정 */
+
+.fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 100;
+    background-color: rgba(245, 247, 250, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: none;
+    border-bottom: 1px solid #ffffff40;
+    border-radius: 0;
+    box-shadow: none;
+    transition:
+        background-color 0.4s,
+        backdrop-filter 0.4s;
+}
+
+
+/* ========================================
+   안내 문구
+======================================== */
+
+.ment {
+    text-align: center;
+    margin: 50px 0;
+    font-size: 28px;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.ment>strong {
+    font-weight: 400;
+}
+
+.ment>strong:nth-of-type(-n+3) {
+    color: var(--main-color);
+    font-size: 30px;
+    position: relative;
+}
+
+.ment>strong:nth-of-type(-n+3)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background-color: #405e83;
+    border-radius: 50%;
+    transform: rotate(-1deg);
+}
+
+
+/* ========================================
+   작품 영역
+======================================== */
+
+section {
+    margin-bottom: 50px;
+}
+
+
+/* 카테고리 제목 */
+
+section>h2 {
+    text-align: center;
+    font-size: 26px;
+    padding: 60px 0 30px;
+    color: var(--main-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    letter-spacing: 0;
+    transition: letter-spacing 0.4s ease;
+}
+
+
+/* ========================================
+    카테고리 장식선 및 마름모
+======================================== */
+
+.title-line {
+    flex: 1;
+    height: 9px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    pointer-events: none;
+}
+
+
+/* 왼쪽 장식선 */
+
+.title-line.left::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right,
+            #263b5520,
+            #263b5599);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 1s ease;
+}
+
+
+/* 오른쪽 장식선 */
+
+.title-line.right::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right,
+            #263b5599,
+            #263b5520);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease;
+}
+
+
+/* 양쪽 마름모 */
+
+.title-line.left::after,
+.title-line.right::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    background-color: var(--point-color);
+    clip-path: polygon(50% 0%,
+            100% 50%,
+            50% 100%,
+            0% 50%);
+    transform: rotate(0deg) scale(0);
+    transition: transform 0.8s ease;
+}
+
+
+/* 화면 진입 시 장식선 펼치기 */
+
+section>h2.title-active .title-line.left::before,
+section>h2.title-active .title-line.right::after {
+    transform: scaleX(1);
+}
+
+
+/* 화면 진입 시 마름모 회전 */
+
+section>h2.title-active .title-line.left::after,
+section>h2.title-active .title-line.right::before {
+    transform: rotate(180deg) scale(1);
+}
+
+/* ========================================
+   작품 목록
+======================================== */
+
+section>ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px 10px;
+}
+
+section>ul>li {
+    width: 375px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* 작품 이미지 */
+
+section img {
+    display: block;
+    border-radius: 4px;
+}
+
+section .img-wrap {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: zoom-in;
+}
+
+
+/* 작품 이미지 호버 오버레이 */
+
+section .img-wrap::after {
+    content: "VIEW WORK ↗";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #101c2b99;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+section .img-wrap:hover::after {
+    opacity: 1;
+}
+
+
+/* 더보기 버튼 */
+
+.more-button-wrap {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.more-button-wrap>a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 145px;
+    height: 46px;
+    border-radius: 8px;
+    background-color: #e0e6ee;
+    color: var(--main-color);
+    font-size: 16px;
+    font-weight: 500;
+    transition:
+        background-color 0.3s,
+        color 0.3s,
+        font-size 0.3s;
+}
+
+
+/* 더보기 화살표 */
+
+.more-button-wrap>a::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 18px;
+    color: var(--point-color);
+    transition:
+        transform 0.3s,
+        color 0.3s;
+}
+
+
+/* 더보기 호버 */
+
+.more-button-wrap>a:hover {
+    background-color: var(--main-color);
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.more-button-wrap>a:hover::after {
+    transform: translateX(7px);
+    color: #a9c7e8;
+}
+
+
+/* ========================================
+   푸터
+======================================== */
+
+footer {
+    position: fixed;
+    right: 20px;
+    bottom: 0;
+    font-size: 14px;
+    color: #747e8b;
+}
+
+
+/* ========================================
+   최상단 버튼
+======================================== */
+
+.top-button {
+    --progress: 0%;
+    position: fixed;
+    bottom: 50px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    padding: 3px;
+    border: none;
+    border-radius: 50%;
+    background: conic-gradient(var(--point-color) var(--progress),
+            #d5dce5 0%);
+    z-index: 101;
+}
+
+.top-button>img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: #f4f6f8;
+    transition: background-color 0.3s;
+}
+
+.top-button:hover>img {
+    background-color: #dce5ef;
+}
+
+
+/* 스크롤 퍼센트 표시 */
+
+.top-button::after {
+    content: attr(data-percent);
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--main-color);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   이미지 확대 팝업
+======================================== */
+
+.image-popup {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    overflow: hidden;
+}
+
+.image-popup[open] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* 팝업 배경 */
+
+.image-popup::backdrop {
+    background-color: rgba(10, 15, 23, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* 확대된 이미지 */
+
+.image-popup>img {
+    display: block;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 4px;
+}
+
+
+/* 팝업 닫기 버튼 */
+
+.popup-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    background-color: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 45px;
+    font-weight: 300;
+    cursor: pointer;
+    transition:
+        transform 0.3s,
+        color 0.3s;
+    z-index: 10;
+}
+
+.popup-close:hover {
+    transform: rotate(90deg);
+    color: #a9c7e8;
+}
+
+
+/* ========================================
+   팝업 좌우 이동 버튼
+======================================== */
+
+.popup-prev,
+.popup-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff12;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition:
+        background-color 0.3s,
+        border-color 0.3s;
+    z-index: 10;
+}
+
+.popup-prev {
+    left: 35px;
+}
+
+.popup-next {
+    right: 35px;
+}
+
+
+/* 좌우 화살표 */
+
+.popup-prev::before,
+.popup-next::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #ffffff;
+    border-right: 2px solid #ffffff;
+    transition: transform 0.3s;
+}
+
+.popup-prev::before {
+    transform: rotate(-135deg);
+    margin-left: 5px;
+}
+
+.popup-next::before {
+    transform: rotate(45deg);
+    margin-right: 5px;
+}
+
+
+/* 화살표 호버 효과 */
+
+.popup-prev:hover,
+.popup-next:hover {
+    background-color: #ffffff30;
+    border-color: #ffffff80;
+}
+
+.popup-prev:hover::before {
+    transform: translateX(-3px) rotate(-135deg);
+}
+
+.popup-next:hover::before {
+    transform: translateX(3px) rotate(45deg);
+}
+
+
+/* 작품이 하나일 때 화살표 숨김 */
+
+.popup-prev[hidden],
+.popup-next[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   팝업 작품 번호
+======================================== */
+
+.popup-counter {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "Pretendard", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.popup-counter .current {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.popup-counter .total {
+    color: #b8c5d6;
+}
+
+.popup-counter .slash {
+    margin: 0 8px;
+    color: #8091a8;
+}
+
+
+/* 팝업 활성화 시 스크롤 방지 */
+
+body.popup-open {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   모션 최소화 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body::before {
+        animation: none;
+    }
+
+    nav a,
+    .nav-underline.show,
+    section>h2,
+    .title-line.left::before,
+    .title-line.left::after,
+    .title-line.right::before,
+    .title-line.right::after {
+        transition: none;
+    }
+
+}
+
+/* Portfolio 중앙에서 양쪽으로 천천히 등장 */
+
+body:has(.ment) header>h1 {
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 35%,
+            black 65%,
+            transparent 100%);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    animation: portfolioReveal 2s ease-in-out forwards;
+}
+
+@keyframes portfolioReveal {
+
+    0% {
+        mask-size: 0% 100%;
+    }
+
+    100% {
+        mask-size: 350% 100%;
+    }
+
+}
+
+/* 네비 클릭 시 카테고리 제목 강조 */
+
+section>h2.category-focus {
+    animation: categoryFocus 1.2s ease-in-out;
+}
+
+@keyframes categoryFocus {
+
+    0% {
+        font-size: 20px;
+        letter-spacing: 0;
+        color: #263b55;
+    }
+
+    45% {
+        font-size: 27px;
+        letter-spacing: 2px;
+        color: #58789c;
+    }
+
+    100% {
+        font-size: 26px;
+        letter-spacing: 0;
+        color: #263b55;
+    }
+
+}
+/* 마름모 회전 */
+
+section>h2.category-focus .title-line.left::after,
+section>h2.category-focus .title-line.right::before {
+    animation: diamondFocus 1.2s ease-in-out;
+}
+
+@keyframes diamondFocus {
+
+    0% {
+        transform: rotate(180deg) scale(1);
+    }
+
+    45% {
+        transform: rotate(270deg) scale(1.4);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+
+}
