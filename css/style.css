@@ -659,6 +659,11 @@ section>h2.category-focus .title-line.right::before {
    Illustrator
 ======================================== */
 
+/* ========================================
+   01. Illustrator
+   대형 작품 1개 + 소형 작품 4개
+======================================== */
+
 .home-illustrator {
     display: grid;
 
@@ -667,19 +672,27 @@ section>h2.category-focus .title-line.right::before {
     gap: 20px;
 }
 
+
+/* 대표 작품 */
+
 .home-illustrator>li:first-child {
     grid-column: span 2;
     grid-row: span 2;
 }
 
+
+/* 정사각형 이미지 영역 */
+
 .home-illustrator .img-wrap {
     aspect-ratio: 1 / 1;
 }
 
+
+/* 대표 이미지 내부 여백 */
+
 .home-main .home-illustrator>li:first-child .img-wrap {
     padding: 30px;
 }
-
 
 /* ========================================
    Photoshop
@@ -962,6 +975,34 @@ section>h2.category-focus .title-line.right::before {
     margin-top: 20px;
 
     color: var(--text-color);
+}
+
+/* ========================================
+   Premiere Pro 메인페이지 작업 태그
+======================================== */
+
+#Premiere-Pro .home-tags {
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+#Premiere-Pro .home-tags span {
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+
+    #Premiere-Pro .home-tags {
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    #Premiere-Pro .home-tags span {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
 }
 
 
@@ -2045,4 +2086,1656 @@ body.popup-open {
         transition: none;
     }
 
+}
+
+/* ========================================
+   01. Illustrator 메인
+======================================== */
+
+#Illustrator .ill-gallery {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 30px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* 작품 공통 설정 */
+
+#Illustrator .ill-gallery>li {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    min-width: 0;
+    min-height: 0;
+
+    gap: 15px;
+}
+
+
+/* ========================================
+   왼쪽 대표 작품
+======================================== */
+
+#Illustrator .ill-gallery>li:first-child {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+
+/* ========================================
+   이미지 반투명 박스
+======================================== */
+
+#Illustrator .ill-item {
+    display: flex;
+
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 20px;
+
+    background-color: #ffffff10;
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    cursor: zoom-in;
+}
+
+
+/* 대표 이미지 박스 */
+
+#Illustrator .ill-gallery>li:first-child .ill-item {
+    flex: 1;
+
+    min-height: 0;
+
+    aspect-ratio: auto;
+
+    padding: 30px;
+}
+
+
+/* 일반 이미지 */
+
+#Illustrator .ill-item img {
+    display: block;
+
+    position: absolute;
+
+    inset: 20px;
+
+    width: calc(100% - 40px);
+    height: calc(100% - 40px);
+
+    min-width: 0;
+    min-height: 0;
+
+    object-fit: contain;
+
+    border-radius: 4px;
+}
+
+
+/* 대표 이미지 */
+
+#Illustrator .ill-gallery>li:first-child .ill-item img {
+    inset: 30px;
+
+    width: calc(100% - 60px);
+    height: calc(100% - 60px);
+}
+
+
+/* ========================================
+   작품 하단 영문 디자인 분야
+======================================== */
+
+#Illustrator .ill-gallery>li>span {
+    display: block;
+
+    width: 100%;
+
+    font-family: "Pretendard", sans-serif;
+
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    letter-spacing: 0;
+
+    color: var(--text-color, #1a1d23);
+}
+
+
+/* ========================================
+   More 버튼 중앙 정렬
+======================================== */
+
+.home-main #Illustrator .more-button-wrap {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 50px auto 0;
+
+    padding: 0;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   Illustrator 확대 팝업
+======================================== */
+
+body.ill-open {
+    overflow: hidden;
+}
+
+
+#ill-modal {
+    position: fixed;
+
+    inset: 0;
+
+    width: 92%;
+    max-width: 1450px;
+
+    height: auto;
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 0;
+
+    background-color: #f5f7f8;
+
+    border: none;
+    border-radius: 18px;
+
+    color: #263b55;
+
+    overflow: hidden;
+}
+
+
+#ill-modal:not([open]) {
+    display: none;
+}
+
+
+#ill-modal::backdrop {
+    background-color: rgba(10, 15, 23, 0.85);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* 팝업 내부 배치 */
+
+.ill-modal-inner {
+    display: grid;
+
+    position: relative;
+
+    grid-template-columns: minmax(0, 1fr) 350px;
+
+    width: 100%;
+
+    height: 85vh;
+}
+
+
+/* ========================================
+   확대 이미지 영역
+======================================== */
+
+.ill-picture {
+    display: flex;
+
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 20px;
+
+    background-color: #e5ebee;
+
+    overflow: hidden;
+
+    overscroll-behavior: contain;
+}
+
+
+#ill-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    transform-origin: center;
+
+    image-rendering: auto;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    cursor: zoom-in;
+}
+
+
+/* 확대 상태 */
+
+#ill-image.zoomed {
+    cursor: grab;
+}
+
+
+/* 드래그 상태 */
+
+#ill-image.dragging {
+    cursor: grabbing;
+}
+
+
+/* ========================================
+   작품 상세 정보
+======================================== */
+
+.ill-info {
+    display: flex;
+
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 70px 32px 35px;
+
+    background-color: #f8fafb;
+
+    text-align: left;
+
+    word-break: keep-all;
+
+    overflow-y: auto;
+}
+
+
+/* 디자인 분야 */
+
+#ill-category {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    color: #58789c;
+}
+
+
+/* 작품명 */
+
+#ill-title {
+    margin: 0 0 35px;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    letter-spacing: -0.8px;
+
+    color: #263b55;
+}
+
+
+/* 제작 의도 */
+
+.ill-description {
+    margin-bottom: 45px;
+}
+
+
+.ill-description strong {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    color: #263b55;
+}
+
+
+#ill-text {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    letter-spacing: -0.2px;
+
+    color: #46576a;
+}
+
+
+/* ========================================
+   닫기 버튼
+======================================== */
+
+.ill-close {
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    z-index: 10;
+
+    width: 45px;
+    height: 45px;
+
+    padding: 0;
+
+    background-color: transparent;
+
+    border: none;
+
+    font-size: 38px;
+    font-weight: 300;
+
+    line-height: 1;
+
+    color: #263b55;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   이전 다음 버튼
+======================================== */
+
+.ill-controls {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+
+    padding-top: 23px;
+
+    border-top: 1px solid #ccd6df;
+}
+
+
+.ill-controls button {
+    padding: 8px 0;
+
+    background-color: transparent;
+
+    border: none;
+
+    font-family: "Pretendard", sans-serif;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    color: #263b55;
+
+    cursor: pointer;
+}
+
+
+#ill-count {
+    font-size: 15px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    color: #64748b;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1100px) {
+
+    #Illustrator .ill-gallery {
+        column-gap: 16px;
+        row-gap: 25px;
+    }
+
+    #Illustrator .ill-gallery>li {
+        gap: 12px;
+    }
+
+    #Illustrator .ill-item {
+        padding: 12px;
+    }
+
+    #Illustrator .ill-item img {
+        inset: 12px;
+
+        width: calc(100% - 24px);
+        height: calc(100% - 24px);
+    }
+
+    #Illustrator .ill-gallery>li:first-child .ill-item img {
+        inset: 20px;
+
+        width: calc(100% - 40px);
+        height: calc(100% - 40px);
+    }
+
+    #Illustrator .ill-gallery>li>span {
+        font-size: 16px;
+    }
+
+    .ill-modal-inner {
+        grid-template-columns: minmax(0, 1fr) 290px;
+    }
+
+    .ill-info {
+        padding: 60px 24px 25px;
+
+        justify-content: flex-start;
+    }
+
+    #ill-title {
+        font-size: 24px;
+    }
+
+    #ill-text {
+        font-size: 15px;
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 700px) {
+
+    #Illustrator .ill-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        column-gap: 14px;
+        row-gap: 25px;
+    }
+
+
+    /* 대표 작품 상단 */
+
+    #Illustrator .ill-gallery>li:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+
+    #Illustrator .ill-gallery>li:first-child .ill-item {
+        flex: none;
+
+        aspect-ratio: 4 / 5;
+
+        padding: 15px;
+    }
+
+
+    #Illustrator .ill-gallery>li:first-child .ill-item img {
+        inset: 15px;
+
+        width: calc(100% - 30px);
+        height: calc(100% - 30px);
+    }
+
+
+    #Illustrator .ill-item {
+        padding: 10px;
+
+        border-radius: 12px;
+    }
+
+
+    #Illustrator .ill-item img {
+        inset: 10px;
+
+        width: calc(100% - 20px);
+        height: calc(100% - 20px);
+    }
+
+
+    #Illustrator .ill-gallery>li {
+        gap: 10px;
+    }
+
+
+    #Illustrator .ill-gallery>li>span {
+        font-size: 14px;
+    }
+
+
+    .home-main #Illustrator .more-button-wrap {
+        margin-top: 35px;
+    }
+
+
+    /* 모바일 확대 팝업 */
+
+    #ill-modal {
+        width: 94%;
+
+        max-height: 92vh;
+
+        border-radius: 14px;
+
+        overflow-y: auto;
+    }
+
+
+    .ill-modal-inner {
+        display: flex;
+
+        flex-direction: column;
+
+        height: auto;
+    }
+
+
+    .ill-picture {
+        height: 48vh;
+
+        flex-shrink: 0;
+
+        padding: 15px;
+    }
+
+
+    .ill-info {
+        display: block;
+
+        padding: 25px 22px;
+
+        overflow: visible;
+    }
+
+
+    #ill-title {
+        margin-bottom: 22px;
+
+        font-size: 23px;
+    }
+
+
+    #ill-category {
+        font-size: 14px;
+    }
+
+
+    .ill-description {
+        margin-bottom: 25px;
+    }
+
+
+    .ill-description strong {
+        font-size: 16px;
+    }
+
+
+    #ill-text {
+        font-size: 15px;
+
+        line-height: 1.8;
+    }
+
+
+    .ill-close {
+        top: 10px;
+        right: 10px;
+
+        width: 38px;
+        height: 38px;
+
+        background-color: #ffffffdd;
+
+        border-radius: 50%;
+
+        font-size: 30px;
+    }
+
+
+    .ill-controls button {
+        font-size: 15px;
+    }
+
+}
+
+/* ========================================
+   Web 02. NIKE 프로젝트
+======================================== */
+
+#Web .nike-project {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 3fr);
+
+    gap: 40px;
+
+    align-items: center;
+
+    margin: 70px 0 0;
+
+    text-align: left;
+
+    color: var(--main-color, #263b55);
+
+    word-break: keep-all;
+}
+
+
+/* ========================================
+   프로젝트 설명
+======================================== */
+
+#Web .nike-copy {
+    padding: 0 25px;
+}
+
+
+#Web .nike-copy small {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+#Web .nike-copy h3 {
+    margin: 12px 0 16px;
+
+    font-size: 30px;
+}
+
+
+#Web .nike-copy p {
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   사이트 이동 버튼
+======================================== */
+
+#Web .nike-copy>a {
+    display: inline-block;
+
+    margin-top: 26px;
+
+    padding: 13px 22px;
+
+    background-color: #263b55;
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+}
+
+
+/* ========================================
+   브라우저 목업
+======================================== */
+
+#Web .nike-preview {
+    display: block;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background-color: #ffffff10;
+
+    border: 1px solid #ffffff40;
+    border-radius: 15px;
+
+    text-decoration: none;
+
+    container-type: inline-size;
+}
+
+
+/* 브라우저 상단 */
+
+#Web .nike-bar {
+    background-color: #e6e9ed;
+
+    color: #536278;
+
+    padding: 11px 16px;
+
+    border-radius: 12px 12px 0 0;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   나이키 미리보기 화면
+======================================== */
+
+#Web .nike-cover {
+    padding: 4%;
+
+    background-color: #000000;
+
+    color: #ffffff;
+
+    border-radius: 0 0 12px 12px;
+}
+
+
+#Web .nike-cover img {
+    display: block;
+
+    width: 100%;
+}
+
+
+/* 나이키 로고 */
+
+#Web .nike-cover>img {
+    width: 12%;
+}
+
+
+/* 슬로건 */
+
+#Web .nike-cover strong {
+    display: block;
+
+    text-align: center;
+
+    font: 900 12cqw/1.6 Arial, sans-serif;
+
+    letter-spacing: -0.06em;
+}
+
+
+/* 상품 이미지 4열 */
+
+#Web .nike-cover>div {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 1.5%;
+}
+
+
+/* ========================================
+   태블릿 및 모바일
+======================================== */
+
+@media (max-width: 850px) {
+
+    #Web .nike-project {
+        grid-template-columns: 1fr;
+
+        gap: 24px;
+
+        margin-top: 45px;
+    }
+
+
+    #Web .nike-preview {
+        grid-row: 1;
+
+        padding: 12px;
+    }
+
+
+    #Web .nike-copy {
+        padding: 0;
+    }
+
+
+    #Web .nike-copy h3 {
+        font-size: 24px;
+    }
+
+}
+
+/* ========================================
+   메인 Web 포트폴리오
+======================================== */
+
+#Web .home-web {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 6fr) minmax(0, 4fr);
+
+    align-items: center;
+
+    gap: 40px;
+
+    width: 100%;
+}
+
+
+/* ========================================
+   브라우저 목업
+======================================== */
+
+#Web .home-browser {
+    min-width: 0;
+
+    padding: 20px;
+
+    background-color: #ffffff10;
+
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+}
+
+
+#Web .home-browser-window {
+    width: 100%;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    background-color: #ffffff;
+}
+
+
+/* 브라우저 상단 */
+
+#Web .home-browser-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 12px 18px;
+
+    background-color: #e6e9ed;
+}
+
+
+/* 브라우저 원형 버튼 */
+
+#Web .home-browser-dots {
+    display: flex;
+
+    gap: 7px;
+}
+
+
+#Web .home-browser-dots span {
+    display: block;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+}
+
+
+#Web .home-browser-dots span:nth-child(1) {
+    background-color: #e69b97;
+}
+
+
+#Web .home-browser-dots span:nth-child(2) {
+    background-color: #e6c68a;
+}
+
+
+#Web .home-browser-dots span:nth-child(3) {
+    background-color: #94bfa2;
+}
+
+
+/* 주소창 */
+
+#Web .home-browser-address {
+    flex: 1;
+
+    padding: 7px 15px;
+
+    background-color: #ffffff90;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    color: #526176;
+}
+
+
+/* ========================================
+   포트폴리오 내부 미리보기
+======================================== */
+
+#Web .portfolio-preview {
+    container-type: inline-size;
+
+    width: 100%;
+
+    padding: 3% 8% 6%;
+
+    background:
+        radial-gradient(ellipse at 0% 0%,
+            #809fbfb8,
+            transparent 66%),
+        radial-gradient(ellipse at 100% 100%,
+            #b3b88fa6,
+            transparent 66%),
+        #f3f4ef;
+
+    color: #263b55;
+
+    text-align: center;
+}
+
+
+/* 미리보기 로고 */
+
+#Web .preview-logo {
+    font-family: "ImperialScript-Regular", cursive;
+
+    font-size: 9cqw;
+
+    line-height: 1.3;
+
+    letter-spacing: 2px;
+
+    color: #101318;
+}
+
+
+/* 미리보기 네비게이션 */
+
+#Web .preview-nav {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 3cqw;
+
+    padding: 2cqw 0;
+
+    border-top: 1px solid #ffffff50;
+    border-bottom: 1px solid #ffffff50;
+
+    font-size: 1.7cqw;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* 미리보기 카테고리 */
+
+#Web .preview-title {
+    margin: 4cqw 0 2cqw;
+
+    font-size: 2.5cqw;
+    font-weight: 600;
+}
+
+
+/* 미리보기 작품 배열 */
+
+#Web .preview-gallery {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 22cqw);
+
+    gap: 1.5cqw;
+}
+
+
+#Web .preview-gallery>div {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 1.5cqw;
+
+    background-color: #ffffff20;
+
+    border: 1px solid #ffffff30;
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+
+/* 대표 이미지 */
+
+#Web .preview-gallery>div:first-child {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+}
+
+
+#Web .preview-gallery img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* ========================================
+   오른쪽 프로젝트 설명
+======================================== */
+
+#Web .home-web-info {
+    padding: 0 25px;
+
+    text-align: left;
+
+    word-break: keep-all;
+}
+
+
+#Web .home-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    color: var(--point-color);
+}
+
+
+#Web .home-web-info h3 {
+    margin-bottom: 24px;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    letter-spacing: -0.8px;
+
+    color: var(--main-color);
+}
+
+
+#Web .home-web-info p {
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    letter-spacing: -0.3px;
+
+    color: var(--text-color);
+}
+
+
+/* ========================================
+   사용 기술 태그
+======================================== */
+
+#Web .home-tags {
+    display: flex;
+
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 28px;
+}
+
+
+#Web .home-tags span {
+    display: inline-block;
+
+    padding: 9px 17px;
+
+    background-color: #ffffff35;
+
+    border: 1px solid #ffffff40;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--main-color);
+}
+
+
+/* ========================================
+   More 버튼
+======================================== */
+
+.home-main #Web .more-button-wrap {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 50px auto 0;
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1100px) {
+
+    #Web .home-web {
+        gap: 25px;
+    }
+
+
+    #Web .home-browser {
+        padding: 15px;
+    }
+
+
+    #Web .home-web-info {
+        padding: 0 10px;
+    }
+
+
+    #Web .home-web-info h3 {
+        font-size: 27px;
+    }
+
+
+    #Web .home-web-info p {
+        font-size: 16px;
+    }
+
+
+    #Web .home-tags span {
+        font-size: 13px;
+
+        padding: 8px 14px;
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 850px) {
+
+    #Web .home-web {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+
+    #Web .home-browser {
+        padding: 12px;
+    }
+
+
+    #Web .home-browser-header {
+        padding: 9px 12px;
+
+        gap: 12px;
+    }
+
+
+    #Web .home-browser-dots {
+        gap: 5px;
+    }
+
+
+    #Web .home-browser-dots span {
+        width: 8px;
+        height: 8px;
+    }
+
+
+    #Web .home-browser-address {
+        font-size: 11px;
+    }
+
+
+    #Web .home-web-info {
+        padding: 0 5px;
+    }
+
+
+    #Web .home-label {
+        font-size: 14px;
+    }
+
+
+    #Web .home-web-info h3 {
+        margin-bottom: 18px;
+
+        font-size: 25px;
+    }
+
+
+    #Web .home-web-info p {
+        font-size: 15px;
+
+        line-height: 1.8;
+    }
+
+
+    #Web .home-tags {
+        gap: 8px;
+
+        margin-top: 22px;
+    }
+
+
+    #Web .home-tags span {
+        padding: 7px 13px;
+
+        font-size: 13px;
+    }
+
+
+    .home-main #Web .more-button-wrap {
+        margin-top: 35px;
+    }
+
+}
+
+/* ========================================
+   메인 Web 실제 홈페이지 미리보기
+======================================== */
+
+#Web .web-live-box {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background-color: #f3f4ef;
+
+    border-radius: 0 0 12px 12px;
+}
+
+
+/* 실제 홈페이지 축소 출력 */
+
+#Web .web-live-frame {
+    display: block;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 166.6667%;
+    height: 166.6667%;
+
+    max-width: none;
+
+    border: none;
+
+    transform: scale(0.6);
+    transform-origin: top left;
+
+    background-color: #f3f4ef;
+}
+
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 1100px) {
+
+    #Web .web-live-box {
+        aspect-ratio: 4 / 3;
+    }
+
+    #Web .web-live-frame {
+        width: 200%;
+        height: 200%;
+
+        transform: scale(0.5);
+    }
+
+}
+
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 700px) {
+
+    #Web .web-live-box {
+        aspect-ratio: 1 / 1;
+    }
+
+    #Web .web-live-frame {
+        width: 166.6667%;
+        height: 166.6667%;
+
+        transform: scale(0.6);
+    }
+
+}
+
+/* ========================================
+    Photoshop 메인
+======================================== */
+
+#Photoshop #ps-gallery {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+#Photoshop .ps-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    gap: 18px;
+}
+
+
+/* 마동석 영화 포스터 */
+
+#Photoshop .ps-card:first-child {
+    grid-row: span 2;
+}
+
+#Photoshop .ps-card:first-child .ps-pic {
+    aspect-ratio: auto;
+    flex: 1;
+}
+
+
+/* More 버튼 간격 */
+
+#Photoshop .more-button-wrap {
+    margin-top: 32px;
+}
+
+
+/* ========================================
+    Photoshop 태블릿
+======================================== */
+
+@media (max-width: 1024px) {
+
+    #Photoshop #ps-gallery {
+        width: 95%;
+    }
+
+    #Photoshop .ps-grid {
+        gap: 14px;
+    }
+
+}
+
+
+/* ========================================
+    Photoshop 모바일
+======================================== */
+
+@media (max-width: 760px) {
+
+    #Photoshop #ps-gallery {
+        width: 100%;
+    }
+
+    #Photoshop .ps-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    #Photoshop .ps-card:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    #Photoshop .ps-card:first-child .ps-pic {
+        height: 310px;
+        flex: auto;
+    }
+
+    #Photoshop .ps-card {
+        padding: 9px;
+    }
+
+    #Photoshop .ps-label {
+        font-size: 12px;
+    }
+
+}
+
+.ps-modal-layout {
+    align-items: stretch;
+}
+
+.ps-modal-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.ps-modal-info .ps-tabs {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 30px;
+    justify-content: flex-end;
+}
+
+.ps-modal .ps-modal-visual.multiple-images {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 400px;
+}
+
+.ps-modal .ps-modal-visual.multiple-images img {
+    width: calc(50% - 12px);
+    max-width: 520px;
+    height: 520px;
+    object-fit: contain;
+}
+
+/* ========================================
+   메인 Photoshop 갤러리
+======================================== */
+
+#Photoshop #ps-gallery {
+    display: block;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+/* 갤러리 내부 전체 영역 */
+
+#Photoshop #ps-gallery > div {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+/* 개별 작품 카드 */
+
+#Photoshop #ps-gallery button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    gap: 12px;
+    border: 1px solid #ffffff80;
+    border-radius: 15px;
+    background: #ffffff20;
+    color: inherit;
+    font-family: inherit;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* 작품 이미지 */
+
+#Photoshop #ps-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* 작품 제목 */
+
+#Photoshop #ps-gallery button span {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: inherit;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+    #Photoshop #ps-gallery {
+        width: 100%;
+    }
+
+    #Photoshop #ps-gallery button {
+        padding: 12px;
+    }
+
+    #Photoshop #ps-gallery button span {
+        font-size: 14px;
+    }
+
+}
+
+#Photoshop #ps-gallery button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#Photoshop #ps-gallery button img {
+    flex: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+#Photoshop #ps-gallery button span {
+    flex: none;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+#Photoshop #ps-gallery > div {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+#Photoshop #ps-gallery button {
+    justify-content: center;
+}
+
+#Photoshop #ps-gallery button img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }

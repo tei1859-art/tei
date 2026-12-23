@@ -1,456 +1,636 @@
 <!DOCTYPE html>
-<html lang="ko-KR">
+<html lang="ko">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Illustrator | Portfolio</title>
 
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/illustrator.css">
+    <title>Illustrator | 엄민준 포트폴리오</title>
+
     <link rel="icon" href="../image/favicon.svg">
+    <link rel="stylesheet" href="../css/illustrator.css">
+    <script src="../js/scrips.js" defer></script>
 </head>
 
-<body class="illustrator-page">
+<body id="top" class="illustrator-page">
 
-    <div class="container" id="top">
+    <header>
+        <h1>
+            <a href="../index.html">Portfolio</a>
+        </h1>
+    </header>
 
-        <header>
+    <main>
 
-            <h1>
-                <a href="../index.html">Portfolio</a>
-            </h1>
+        <!-- 상세페이지 소개 -->
 
-        </header>
+        <div class="intro">
+            <h2>Illustrator</h2>
 
-        <main>
-
-            <section id="Illustrator">
-
-                <h2>
-                    <span class="title-line left"></span>
-                    Illustrator
-                    <span class="title-line right"></span>
-                </h2>
-
-                <ul>
-
-                    <!-- 작품 01 -->
-
-                    <li>
-
-                        <button type="button" class="img-wrap"
-                            data-type="Book Cover Design"
-                            data-desc="직설적인 타이포그래피와 부드러운 색상의 대비를 활용하여 책의 메시지를 시각적으로 표현했습니다. 입체적인 글자 배치를 통해 제목의 주목도를 높이고자 했습니다."
-                            data-tool="Adobe Illustrator"
-                            data-period="3일"
-                            data-credit="100%">
-
-                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
-                                alt="정중하지만 직설적으로">
-
-                        </button>
-
-                        <span>정중하지만 직설적으로</span>
-
-                    </li>
-
-                    <!-- 작품 02 -->
-
-                    <li>
-
-                        <button type="button" class="img-wrap"
-                            data-type="Logo Design"
-                            data-desc="브랜드의 정체성을 간결한 형태와 색상으로 표현한 로고 디자인입니다."
-                            data-tool="Adobe Illustrator"
-                            data-period="2일"
-                            data-credit="100%">
-
-                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
-                                alt="로고 디자인">
-
-                        </button>
-
-                        <span>작품명</span>
-
-                    </li>
-
-                    <!-- 작품 03 -->
-
-                    <li>
-
-                        <button type="button" class="img-wrap"
-                            data-type="Character Design"
-                            data-desc="친근한 인상을 전달하기 위해 부드러운 곡선과 밝은 색상을 활용한 캐릭터 디자인입니다."
-                            data-tool="Adobe Illustrator"
-                            data-period="3일"
-                            data-credit="100%">
-
-                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
-                                alt="캐릭터 디자인">
-
-                        </button>
-
-                        <span>작품명</span>
-
-                    </li>
-
-                    <!-- 작품 04 -->
-
-                    <li>
-
-                        <button type="button" class="img-wrap"
-                            data-type="Package Design"
-                            data-desc="제품의 특징과 브랜드 이미지를 효과적으로 전달하기 위해 구성한 패키지 디자인입니다."
-                            data-tool="Adobe Illustrator"
-                            data-period="4일"
-                            data-credit="100%">
-
-                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
-                                alt="패키지 디자인">
-
-                        </button>
-
-                        <span>작품명</span>
-
-                    </li>
-
-                    <!-- 작품 05 -->
-
-                    <li>
-
-                        <button type="button" class="img-wrap"
-                            data-type="Graphic Design"
-                            data-desc="다양한 도형과 색상의 조합을 통해 시각적인 리듬감과 균형을 표현했습니다."
-                            data-tool="Adobe Illustrator"
-                            data-period="2일"
-                            data-credit="100%">
-
-                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
-                                alt="그래픽 디자인">
-
-                        </button>
-
-                        <span>작품명</span>
-
-                    </li>
-
-                    <!-- 작품 06 -->
-
-                    <li>
-
-                        <button type="button" class="img-wrap"
-                            data-type="Illustration"
-                            data-desc="벡터 그래픽의 특징을 활용하여 형태를 단순화하고 독창적인 분위기를 표현했습니다."
-                            data-tool="Adobe Illustrator"
-                            data-period="3일"
-                            data-credit="100%">
-
-                            <img src="../image/Illustrator/정중하지만 직설적으로.jpg"
-                                alt="일러스트 디자인">
-
-                        </button>
-
-                        <span>작품명</span>
-
-                    </li>
-
-                </ul>
-
-            </section>
-
-        </main>
-
-        <footer>
-
-            <p>Copyright &copy; Eom. All Rights Reserved.</p>
-
-            <a href="#top" class="top-button" data-percent="0%">
-                <img src="../image/Top.svg" alt="맨 위로 이동">
-            </a>
-
-        </footer>
-
-    </div>
-
-
-    <!-- =====================================
-         이미지 확대 팝업
-    ====================================== -->
-
-    <dialog class="image-popup" aria-labelledby="popup-title">
-
-        <button type="button" class="popup-close" aria-label="닫기">
-            ×
-        </button>
-
-        <button type="button" class="popup-prev" aria-label="이전 작품">
-        </button>
-
-
-        <div class="popup-content">
-
-            <!-- 왼쪽 작품 이미지 -->
-
-            <div class="popup-image">
-
-                <img alt="확대된 작품">
-
-            </div>
-
-
-            <!-- 오른쪽 작품 설명 -->
-
-            <div class="popup-info" aria-live="polite">
-
-                <p class="popup-category"></p>
-
-                <h3 id="popup-title"></h3>
-
-                <div class="popup-line"></div>
-
-                <p class="popup-description"></p>
-
-                <dl class="popup-detail">
-
-                    <div>
-                        <dt>사용 프로그램</dt>
-                        <dd class="popup-tool"></dd>
-                    </div>
-
-                    <div>
-                        <dt>제작 기간</dt>
-                        <dd class="popup-period"></dd>
-                    </div>
-
-                    <div>
-                        <dt>기여도</dt>
-                        <dd class="popup-credit"></dd>
-                    </div>
-
-                </dl>
-
-            </div>
-
+            <p>
+                Adobe Illustrator를 활용한 광고 디자인, 인쇄물, 로고 및 타이포그래피 작업입니다.
+                <br>
+                레퍼런스를 바탕으로 디자인 표현력을 연습한 모작이 포함되어 있습니다.
+            </p>
         </div>
 
 
-        <button type="button" class="popup-next" aria-label="다음 작품">
-        </button>
+        <!-- ========================================
+             01. 광고 전략
+        ======================================== -->
+
+        <section class="group g0">
+
+            <h2>광고 전략</h2>
+
+            <p>
+                소비자의 관심사와 구매 결정 요인을 분석하고,
+                이를 바탕으로 제품별 광고 방향을 기획했습니다.
+            </p>
+
+            <div class="grid">
+
+                <!-- 로지텍 인체공학 키보드 -->
+
+                <article class="logitech-keyboard">
+
+                    <a class="art" href="../image/Illustrator/large/logitech-keyboard.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/logitech-keyboard.webp" alt="로지텍 인체공학 키보드">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>인포그래픽</small>
+
+                        <h3>로지텍 인체공학 키보드</h3>
 
 
-        <!-- 작품 번호 -->
 
-        <div class="popup-counter">
+                        <p>
+                            장시간 컴퓨터를 사용하는 직장인을 대상으로
+                            인체공학 키보드의 필요성과 제품의 차별점을 전달하고,
+                            보다 편안한 업무 환경의 중요성을 알리고자 했습니다.
+                        </p>
 
-            <span class="current">01</span>
-            <span class="slash">/</span>
-            <span class="total">06</span>
+                    </div>
+
+                </article>
+
+
+                <!-- 로지텍 버티컬 마우스 -->
+
+                <article class="logitech-mouse">
+
+                    <a class="art" href="../image/Illustrator/large/logitech-mouse.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/logitech-mouse.webp" alt="로지텍 버티컬 마우스">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>인포그래픽</small>
+
+                        <h3>로지텍 버티컬 마우스</h3>
+
+
+
+                        <p>
+                            기존 마우스 사용에 불편함을 느끼는 소비자를 대상으로
+                            버티컬 마우스의 특징과 사용 방식을 소개하고,
+                            제품에 대한 관심과 구매 동기를 높이고자 했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             02. 온라인 광고
+        ======================================== -->
+
+        <section class="group g0">
+
+            <h2>온라인 광고</h2>
+
+            <div class="grid">
+
+                <!-- 로지텍 키보드 광고 -->
+
+                <article class="logitech-keyboard-ad">
+
+                    <a class="art" href="../image/Illustrator/large/logitech-keyboard-ad.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/logitech-keyboard-ad.webp" alt="로지텍 키보드 광고" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>온라인 광고</small>
+
+                        <h3>로지텍 키보드 광고</h3>
+
+
+
+                        <p>
+                            매일 사용하는 키보드에 투자하는 것이
+                            업무 환경을 개선하는 하나의 방법이라는 메시지를 전달하고자 했습니다.
+                            직장인의 일상적인 업무 모습을 통해 소비자의 공감을 유도했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 로지텍 마우스 광고 -->
+
+                <article class="logitech-mouse-ad">
+
+                    <a class="art" href="../image/Illustrator/large/logitech-mouse-ad.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/logitech-mouse-ad.webp" alt="로지텍 버티컬 마우스 광고" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>온라인 광고</small>
+
+                        <h3>로지텍 버티컬 마우스 광고</h3>
+
+
+
+                        <p>
+                            장시간 마우스를 사용하며 손목에 부담을 느끼는 사람들에게
+                            보다 자연스러운 자세로 사용할 수 있는 제품의 특징을 소개하고,
+                            편안한 업무 환경에 대한 관심을 유도하고자 했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             03. 도미노피자 프로모션
+        ======================================== -->
+
+        <section class="group g2">
+
+            <h2>도미노피자 프로모션</h2>
+
+            <div class="grid">
+
+                <!-- 선물한 DAY -->
+
+                <article class="domino-gift">
+
+                    <a class="art" href="../image/Illustrator/large/domino-gift.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/domino-gift.webp" alt="도미노피자 선물한 DAY" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>이벤트 배너</small>
+
+                        <h3>도미노피자 선물한 DAY</h3>
+
+
+
+                        <p>
+                            피자를 선물하며 마음을 전한다는 의미를 담아
+                            월요일 할인 이벤트를 친근하게 소개하고,
+                            소비자의 자연스러운 참여와 구매를 유도하고자 했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 반값 위켄드 -->
+
+                <article class="domino-weekend">
+
+                    <a class="art" href="../image/Illustrator/large/domino-weekend.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/domino-weekend.webp" alt="도미노피자 반값 위켄드" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>이벤트 포스터</small>
+
+                        <h3>도미노피자 반값 위켄드</h3>
+
+
+
+                        <p>
+                            한정된 기간 동안 진행되는 할인 혜택을
+                            소비자가 한눈에 파악할 수 있도록 기획했습니다.
+                            제품의 먹음직스러운 모습과 가격 혜택을 강조해
+                            구매 욕구를 높이고자 했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             04. 시즌 프로모션
+        ======================================== -->
+
+        <section class="group g1">
+
+            <h2>시즌 프로모션</h2>
+
+            <div class="grid">
+
+                <!-- PAYCO 가을 -->
+
+                <article class="payco-autumn">
+
+                    <a class="art" href="../image/Illustrator/large/payco-autumn.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/payco-autumn.webp" alt="PAYCO 가을 카드 혜택" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>이벤트 포스터</small>
+
+                        <h3>PAYCO 가을 카드 혜택</h3>
+
+
+
+                        <p>
+                            가을 특유의 따뜻한 분위기와 나들이의 설렘을 담아
+                            계절에 어울리는 카드 프로모션을 표현하고,
+                            PAYCO의 다양한 할인 혜택을 자연스럽게 전달하고자 했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PAYCO 겨울 -->
+
+                <article class="payco">
+
+                    <a class="art" href="../image/Illustrator/large/payco.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/payco.webp" alt="PAYCO 겨울 카드 혜택" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>이벤트 포스터</small>
+
+                        <h3>PAYCO 겨울 카드 혜택</h3>
+
+
+
+                        <p>
+                            겨울의 눈 덮인 풍경과 친근한 펭귄 캐릭터를 통해
+                            연말의 즐거운 분위기를 표현하고,
+                            카드 할인 이벤트에 대한 소비자의 관심을 높이고자 했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 홈플러스 -->
+
+                <article class="homeplus">
+
+                    <a class="art" href="../image/Illustrator/large/homeplus.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/homeplus.webp" alt="홈플러스 창립 21주년" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>이벤트 포스터</small>
+
+                        <h3>홈플러스 창립 21주년</h3>
+
+
+
+                        <p>
+                            홈플러스의 창립 21주년을 고객과 함께 즐기는
+                            생일파티로 표현하고자 했습니다.
+                            숫자 21을 생일 케이크의 초와 결합해
+                            행사의 의미와 축제 분위기를 직관적으로 전달했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             05. 인쇄물
+        ======================================== -->
+
+        <section class="group g2">
+
+            <h2>인쇄물</h2>
+
+            <div class="grid">
+
+                <!-- 화장품 리플릿 -->
+
+                <article class="beauty">
+
+                    <a class="art" href="../image/Illustrator/large/beauty.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/beauty.webp" alt="자연과 함께하는 우리의 약속" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>화장품 리플릿</small>
+
+                        <h3>자연과 함께하는 우리의 약속</h3>
+
+
+
+                        <p>
+                            자연 유래 성분과 친환경적인 가치를 중요하게 생각하는
+                            화장품 브랜드의 이미지를 전달하고자 했습니다.
+                            소비자가 브랜드의 철학과 주요 제품의 특징을
+                            쉽게 이해할 수 있도록 기획했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 춘천 여행 브로슈어 -->
+
+                <article class="chuncheon">
+
+                    <a class="art" href="../image/Illustrator/large/chuncheon.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/chuncheon.webp" alt="우리 그냥 춘천 갈래?" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>여행 브로슈어</small>
+
+                        <h3>우리 그냥 춘천 갈래?</h3>
+
+
+
+                        <p>
+                            반복되는 일상에서 잠시 벗어나
+                            가볍게 떠날 수 있는 여행지로 춘천을 소개하고자 했습니다.
+                            정해진 일정 없이 발길이 닿는 대로 여행하는
+                            자유로움과 설렘을 담았습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             06. 로고와 매거진 표지
+        ======================================== -->
+
+        <section class="group g2">
+
+            <h2>로고와 매거진 표지</h2>
+
+            <div class="grid">
+
+                <!-- 커피 로고 -->
+
+                <article class="coffee">
+
+                    <a class="art" href="../image/Illustrator/large/coffee.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/coffee.webp" alt="커피 로고 3종" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>로고 디자인</small>
+
+                        <h3>커피 로고 3종</h3>
+
+
+
+                        <p>
+                            커피라는 하나의 소재를 다양한 형태로 표현하며
+                            로고에 따라 달라지는 브랜드의 이미지를 연구하고자 했습니다.
+                            세 가지 시안을 통해 서로 다른 카페의 개성과 분위기를 표현했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- NATURE -->
+
+                <article class="nature">
+
+                    <a class="art" href="../image/Illustrator/large/nature.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/nature.webp" alt="NATURE" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>매거진 표지</small>
+
+                        <h3>NATURE</h3>
+
+
+
+                        <p>
+                            장미가 가진 자연스러운 색감과 꽃잎의 아름다움을 통해
+                            자연을 주제로 한 매거진의 정체성을 표현하고자 했습니다.
+                            차분하고 여유로운 분위기 속에서 자연의 매력을 전달했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             07. 타이포그래피
+        ======================================== -->
+
+        <section class="group g3">
+
+            <h2>타이포그래피</h2>
+
+            <div class="grid">
+
+                <!-- FISH -->
+
+                <article class="fish">
+
+                    <a class="art" href="../image/Illustrator/fish.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/fish.webp" alt="FISH" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>레터링</small>
+
+                        <h3>FISH</h3>
+
+
+
+                        <p>
+                            FISH라는 단어와 물고기의 형태를 결합해
+                            글자만으로도 단어의 의미를 직관적으로 전달하고자 했습니다.
+                            다양한 색상을 통해 생동감과 시각적인 재미를 더했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Cocktail -->
+
+                <article class="cocktail">
+
+                    <a class="art" href="../image/Illustrator/large/cocktail.webp" aria-haspopup="dialog">
+
+                        <img src="../image/Illustrator/cocktail.webp" alt="Cocktail" loading="lazy">
+                    </a>
+
+                    <div class="caption">
+
+                        <small>레터링</small>
+
+                        <h3>Cocktail</h3>
+
+
+
+                        <p>
+                            칵테일에 들어가는 재료의 이름으로
+                            하나의 칵테일 잔을 표현하고자 했습니다.
+                            각 재료의 특징을 연상시키는 색상을 활용해
+                            완성된 음료의 맛과 분위기를 상상할 수 있도록 구성했습니다.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         하단 영역
+    ======================================== -->
+
+    <footer>
+
+        <a href="../index.html#Illustrator">
+            ← 메인으로
+        </a>
+
+        <a href="#top">
+            맨 위로 ↑
+        </a>
+
+    </footer>
+
+
+    <!-- ========================================
+         이미지 확대 팝업
+    ======================================== -->
+
+    <dialog id="illustrator-popup" aria-labelledby="art-title">
+
+        <div class="viewer">
+
+            <div class="picture">
+
+                <img alt="">
+
+            </div>
+
+            <div class="info">
+
+                <button type="button" class="close" aria-label="닫기" autofocus>
+                    ×
+                </button>
+
+                <small></small>
+
+                <h2 id="art-title"></h2>
+
+
+
+                <p></p>
+
+                <a hidden></a>
+
+                <div class="controls">
+
+                    <button type="button" class="prev">
+                        ← 이전
+                    </button>
+
+                    <span aria-live="polite"></span>
+
+                    <button type="button" class="next">
+                        다음 →
+                    </button>
+
+                </div>
+
+            </div>
 
         </div>
 
     </dialog>
-
-
-    <script>
-
-        /* 카테고리 제목 장식선 */
-
-        const sectionTitle = document.querySelector("#Illustrator > h2");
-
-        requestAnimationFrame(function () {
-
-            requestAnimationFrame(function () {
-
-                sectionTitle.classList.add("title-active");
-
-            });
-
-        });
-
-
-        /* TOP 버튼 스크롤 진행률 */
-
-        const topButton = document.querySelector(".top-button");
-
-        function updateScroll() {
-
-            const scrollTop = window.scrollY;
-
-            const scrollHeight =
-                document.documentElement.scrollHeight - window.innerHeight;
-
-            let percent = 0;
-
-            if (scrollHeight > 0) {
-
-                percent = Math.round(scrollTop / scrollHeight * 100);
-
-            }
-
-            percent = Math.max(0, Math.min(100, percent));
-
-            topButton.style.setProperty("--progress", percent + "%");
-
-            topButton.dataset.percent = percent + "%";
-
-        }
-
-        window.addEventListener("scroll", updateScroll);
-        window.addEventListener("resize", updateScroll);
-        window.addEventListener("load", updateScroll);
-
-        updateScroll();
-
-
-        /* =====================================
-           작품 확대 팝업
-        ====================================== */
-
-        const works = document.querySelectorAll("#Illustrator .img-wrap");
-
-        const popup = document.querySelector(".image-popup");
-
-        const photo = popup.querySelector(".popup-image img");
-        const title = popup.querySelector("#popup-title");
-        const type = popup.querySelector(".popup-category");
-        const desc = popup.querySelector(".popup-description");
-        const tool = popup.querySelector(".popup-tool");
-        const period = popup.querySelector(".popup-period");
-        const credit = popup.querySelector(".popup-credit");
-
-        const closeButton = popup.querySelector(".popup-close");
-        const prevButton = popup.querySelector(".popup-prev");
-        const nextButton = popup.querySelector(".popup-next");
-
-        const current = popup.querySelector(".current");
-        const total = popup.querySelector(".total");
-
-        let index = 0;
-
-
-        /* 전체 작품 개수 */
-
-        total.textContent = String(works.length).padStart(2, "0");
-
-        prevButton.hidden = works.length <= 1;
-        nextButton.hidden = works.length <= 1;
-
-
-        /* 이미지 및 작품 설명 변경 */
-
-        function showWork(n) {
-
-            index = (n + works.length) % works.length;
-
-            const work = works[index];
-
-            const img = work.querySelector("img");
-
-            photo.src = img.src;
-            photo.alt = img.alt;
-
-            title.textContent = work.nextElementSibling.textContent.trim();
-
-            type.textContent = work.dataset.type;
-            desc.textContent = work.dataset.desc;
-            tool.textContent = work.dataset.tool;
-            period.textContent = work.dataset.period;
-            credit.textContent = work.dataset.credit;
-
-            current.textContent = String(index + 1).padStart(2, "0");
-
-            popup.querySelector(".popup-content").scrollTop = 0;
-            popup.querySelector(".popup-info").scrollTop = 0;
-
-        }
-
-
-        /* 작품 클릭 */
-
-        works.forEach(function (work, i) {
-
-            work.addEventListener("click", function () {
-
-                showWork(i);
-
-                popup.showModal();
-
-                document.body.classList.add("popup-open");
-
-            });
-
-        });
-
-
-        /* 이전 작품 */
-
-        prevButton.addEventListener("click", function () {
-
-            showWork(index - 1);
-
-        });
-
-
-        /* 다음 작품 */
-
-        nextButton.addEventListener("click", function () {
-
-            showWork(index + 1);
-
-        });
-
-
-        /* 닫기 버튼 */
-
-        closeButton.addEventListener("click", function () {
-
-            popup.close();
-
-        });
-
-
-        /* 배경 클릭 시 닫기 */
-
-        popup.addEventListener("click", function (event) {
-
-            if (event.target === popup) {
-
-                popup.close();
-
-            }
-
-        });
-
-
-        /* 팝업 종료 */
-
-        popup.addEventListener("close", function () {
-
-            document.body.classList.remove("popup-open");
-
-        });
-
-
-        /* 키보드 좌우 이동 */
-
-        popup.addEventListener("keydown", function (event) {
-
-            if (event.key === "ArrowLeft") {
-
-                showWork(index - 1);
-
-            }
-
-            if (event.key === "ArrowRight") {
-
-                showWork(index + 1);
-
-            }
-
-        });
-
-    </script>
 
 </body>
 

@@ -1,379 +1,396 @@
 @charset "utf-8";
 
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+
 /* ========================================
-   Web 상세 페이지
+   폰트
 ======================================== */
 
-/* 컨테이너 */
+@font-face {
+    font-family: "ImperialScript-Regular";
 
-.web-page .container {
-    width: min(1530px, 92%);
+    src: url("../font/ImperialScript-Regular.ttf");
+
+    font-display: swap;
+}
+
+
+/* ========================================
+   공통 색상
+======================================== */
+
+:root {
+    --main-color: #263b55;
+    --point-color: #58789c;
+    --text-color: #1a1d23;
+    --sub-color: #46576a;
+}
+
+
+/* ========================================
+   기본 설정
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+li {
+    list-style: none;
+}
+
+
+a {
+    text-decoration: none;
+
+    color: inherit;
+}
+
+
+img {
+    display: block;
+
+    max-width: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 0% 0%,
+            #809fbfb8,
+            transparent 66%),
+        radial-gradient(ellipse at 100% 100%,
+            #b3b88fa6,
+            transparent 66%),
+        #f3f4ef;
+
+    background-attachment: fixed;
+
+    font-family: "Pretendard", sans-serif;
+
+    color: var(--text-color);
+
+    word-break: keep-all;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   전체 콘텐츠 너비
+======================================== */
+
+header,
+main,
+footer {
+    width: 92%;
+
+    max-width: 1530px;
+
     margin: 0 auto;
 }
 
 
-/* 작품 영역 */
+/* ========================================
+   헤더
+======================================== */
 
-.web-page #Web {
+header {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 0;
+}
+
+
+header h1 {
+    font-family: "ImperialScript-Regular", cursive;
+
+    font-size: 94px;
+    font-weight: 400;
+
+    letter-spacing: 5px;
+
+    line-height: 1.2;
+
+    color: #101318;
+}
+
+
+/* ========================================
+   상단 소개
+======================================== */
+
+.intro {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 30px 0;
+
+    border-top: 1px solid #263b5555;
+    border-bottom: 1px solid #263b5555;
+}
+
+
+.intro h2 {
+    font-size: 56px;
+    font-weight: 700;
+
+    letter-spacing: -2px;
+
+    color: var(--main-color);
+}
+
+
+.intro p {
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: var(--sub-color);
+}
+
+
+/* ========================================
+   프로젝트 공통
+======================================== */
+
+.web-project {
+    margin-top: 80px;
     margin-bottom: 120px;
 }
 
 
-/* 카테고리 제목 */
+.project-title {
+    margin-bottom: 30px;
+}
 
-.web-page #Web > h2 {
-    font-size: 60px;
+
+.project-title>span {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 16px;
     font-weight: 500;
-    padding: 60px 0 50px;
+
+    letter-spacing: 0.5px;
+
+    color: var(--point-color);
+}
+
+
+.project-title h2 {
+    font-size: 36px;
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    color: var(--main-color);
 }
 
 
 /* ========================================
-   프로젝트 전체 배치
+   브라우저 반투명 외부 박스
 ======================================== */
 
-.web-page .web-project {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 3fr) minmax(0, 2fr);
-
-    align-items: center;
-
-    gap: 40px;
-}
-
-
-/* 프로젝트 간격 */
-
-.web-page .web-project + .web-project {
-    margin-top: 120px;
-
-    padding-top: 60px;
-
-    border-top: 1px solid #263b5530;
-}
-
-
-/* 짝수 번째 프로젝트 좌우 반전 */
-
-.web-page .web-project:nth-of-type(even) {
-    grid-template-columns:
-        minmax(0, 2fr) minmax(0, 3fr);
-}
-
-.web-page .web-project:nth-of-type(even) .web-mockup {
-    order: 2;
-}
-
-.web-page .web-project:nth-of-type(even) .web-info {
-    order: 1;
-}
-
-
-/* ========================================
-   홈페이지 목업 외부 박스
-======================================== */
-
-.web-page .web-mockup {
+.browser-frame {
     width: 100%;
-    min-width: 0;
 
-    padding: 20px;
+    padding: 22px;
 
-    border: 1px solid #ffffff20;
-    border-radius: 15px;
+    background-color: #ffffff40;
 
-    background-color: #ffffff10;
+    border: 1px solid #ffffff55;
+    border-radius: 18px;
 }
 
 
-/* ========================================
-   브라우저 디자인
-======================================== */
-
-.web-page .browser-window {
+.browser-window {
     width: 100%;
+
+    border-radius: 12px;
 
     overflow: hidden;
 
-    border: 1px solid #263b5520;
-    border-radius: 12px;
-
-    background-color: #fff;
+    background-color: #ffffff;
 }
 
 
-/* 브라우저 상단 바 */
+/* ========================================
+   브라우저 상단
+======================================== */
 
-.web-page .browser-header {
-    position: relative;
-
+.browser-header {
     display: flex;
-    justify-content: center;
+
     align-items: center;
 
-    height: 48px;
+    gap: 20px;
+
+    padding: 13px 20px;
 
     background-color: #e6e9ed;
-
-    border-bottom: 1px solid #263b5515;
 }
 
 
-/* 브라우저 버튼 */
-
-.web-page .browser-dots {
-    position: absolute;
-
-    left: 18px;
-    top: 50%;
-
-    transform: translateY(-50%);
-
+.browser-dots {
     display: flex;
-    align-items: center;
 
-    gap: 7px;
+    gap: 8px;
 }
 
-.web-page .browser-dots span {
-    display: block;
 
-    width: 11px;
-    height: 11px;
+.browser-dots span {
+    width: 12px;
+    height: 12px;
 
     border-radius: 50%;
 }
 
 
-/* 빨간색 */
-
-.web-page .browser-dots span:nth-child(1) {
+.browser-dots span:nth-child(1) {
     background-color: #e69b97;
 }
 
 
-/* 노란색 */
-
-.web-page .browser-dots span:nth-child(2) {
-    background-color: #e4c587;
+.browser-dots span:nth-child(2) {
+    background-color: #e6c68a;
 }
 
 
-/* 초록색 */
-
-.web-page .browser-dots span:nth-child(3) {
+.browser-dots span:nth-child(3) {
     background-color: #94bfa2;
 }
 
 
-/* 브라우저 주소 영역 */
+.browser-address {
+    flex: 1;
 
-.web-page .browser-address {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 55%;
-    height: 27px;
-
-    border-radius: 6px;
+    padding: 8px 15px;
 
     background-color: #ffffff90;
 
-    font-size: 13px;
-    font-weight: 400;
+    border-radius: 7px;
 
-    letter-spacing: 0.5px;
+    text-align: center;
 
-    color: #64748b;
+    font-size: 14px;
+
+    color: #526176;
 }
 
 
 /* ========================================
-   홈페이지 이미지 영역
+   실제 포트폴리오 화면
 ======================================== */
 
-.web-page .browser-screen {
-    position: relative;
-
+.portfolio-screen {
     width: 100%;
-    aspect-ratio: 16 / 9;
+
+    height: 80vh;
+    max-height: 950px;
 
     overflow: hidden;
 
-    background-color: #f3f4f6;
+    background-color: #f3f4ef;
 }
 
 
-/* 홈페이지 캡처 이미지 */
-
-.web-page .browser-screen > img {
+.portfolio-screen iframe {
     display: block;
 
     width: 100%;
     height: 100%;
-
-    object-fit: cover;
-    object-position: top center;
-
-    border-radius: 0;
-
-    transition: transform 0.5s;
-}
-
-.web-page .browser-screen > img[hidden] {
-    display: none;
-}
-
-
-/* 홈페이지 이미지 호버 */
-
-.web-page .browser-screen:hover > img {
-    transform: scale(1.03);
-}
-
-
-/* ========================================
-   홈페이지 실제 미리보기
-======================================== */
-
-.web-page .live-preview iframe {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 1920px;
-    height: 1080px;
 
     border: none;
-
-    transform-origin: top left;
-
 }
 
 
-/* ========================================
-   이미지 미등록 영역
-======================================== */
+/* 스크롤 안내 */
 
-.web-page .web-placeholder {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    gap: 15px;
-
-    width: 100%;
-    height: 100%;
-
-    background-color: #e6e9ed;
-}
-
-.web-page .web-placeholder[hidden] {
-    display: none;
-}
-
-.web-page .web-placeholder strong {
-    font-size: clamp(36px, 5vw, 80px);
-    font-weight: 800;
-    font-style: italic;
-
-    letter-spacing: -3px;
-
-    color: #263b5570;
-}
-
-.web-page .web-placeholder span {
-    font-size: 14px;
-    font-weight: 400;
-
-    letter-spacing: 3px;
-
-    color: var(--main-color);
-}
-
-
-/* ========================================
-   프로젝트 설명 영역
-======================================== */
-
-.web-page .web-info {
-    width: 100%;
-    min-width: 0;
-
-    padding: 0 25px;
-}
-
-
-/* 프로젝트 번호 */
-
-.web-page .project-number {
-    display: block;
-
-    margin-bottom: 15px;
+.scroll-guide {
+    margin-top: 15px;
 
     font-size: 15px;
-    font-weight: 500;
 
-    letter-spacing: 3px;
+    line-height: 1.6;
 
-    color: var(--main-color);
+    text-align: center;
+
+    color: var(--sub-color);
 }
 
 
-/* 프로젝트 제목 */
+/* ========================================
+   프로젝트 상세 설명
+======================================== */
 
-.web-page .web-info h3 {
-    font-size: 32px;
-    font-weight: 500;
+.project-info {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.3fr) minmax(0, 1fr);
+
+    gap: 70px;
+
+    margin-top: 45px;
+
+    padding: 40px;
+
+    background-color: #ffffff30;
+
+    border: 1px solid #ffffff50;
+    border-radius: 16px;
+}
+
+
+.project-info h3 {
+    margin-bottom: 18px;
+
+    font-size: 23px;
+    font-weight: 600;
 
     letter-spacing: -0.5px;
 
-    color: var(--text-color);
-
-    margin-bottom: 12px;
-}
-
-
-/* 프로젝트 분류 */
-
-.web-page .project-category {
-    font-size: 16px;
-    font-weight: 400;
-
-    letter-spacing: 0.5px;
-
     color: var(--main-color);
 }
 
 
-/* 구분선 */
+.project-description p {
+    margin-bottom: 16px;
 
-.web-page .project-line {
-    width: 100%;
-    height: 1px;
-
-    margin: 25px 0;
-
-    background-color: #263b5530;
-}
-
-
-/* 프로젝트 기획 의도 */
-
-.web-page .project-description {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
 
     line-height: 1.9;
 
-    color: var(--text-color);
+    letter-spacing: -0.3px;
 
-    word-break: keep-all;
+    color: var(--sub-color);
+}
+
+
+.project-description p:last-child {
+    margin-bottom: 0;
 }
 
 
@@ -381,142 +398,371 @@
    사용 기술 태그
 ======================================== */
 
-.web-page .web-tags {
+.tags {
     display: flex;
+
     flex-wrap: wrap;
-    align-items: center;
 
     gap: 10px;
 
-    margin-top: 25px;
+    margin-bottom: 32px;
 }
 
-.web-page .web-tags > span {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
 
-    padding: 8px 16px;
+.tags span {
+    display: inline-block;
 
-    border: 1px solid #263b5530;
+    padding: 9px 17px;
+
+    background-color: #ffffff65;
+
+    border: 1px solid #ffffff70;
     border-radius: 30px;
 
-    background-color: #ffffff25;
-
-    font-size: 14px;
-    font-weight: 400;
-
-    letter-spacing: 0.3px;
-
-    color: var(--main-color);
-}
-
-
-/* ========================================
-   프로젝트 상세 정보
-======================================== */
-
-.web-page .web-detail {
-    display: flex;
-    flex-direction: column;
-
-    gap: 14px;
-
-    margin-top: 30px;
-}
-
-.web-page .web-detail > div {
-    display: grid;
-
-    grid-template-columns: 100px minmax(0, 1fr);
-
-    align-items: start;
-
-    gap: 15px;
-}
-
-.web-page .web-detail dt {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
 
     color: var(--main-color);
 }
 
-.web-page .web-detail dd {
+
+/* ========================================
+   구현 기능
+======================================== */
+
+.project-detail ul {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.project-detail li {
+    position: relative;
+
+    padding-left: 17px;
+
     font-size: 16px;
-    font-weight: 400;
 
-    color: var(--text-color);
+    line-height: 1.7;
 
-    word-break: keep-all;
+    color: var(--sub-color);
+}
+
+
+.project-detail li::before {
+    content: "";
+
+    position: absolute;
+
+    top: 11px;
+    left: 0;
+
+    width: 5px;
+    height: 5px;
+
+    background-color: var(--point-color);
+
+    border-radius: 50%;
 }
 
 
 /* ========================================
-   홈페이지 이동 버튼
+   NIKE 홈페이지
 ======================================== */
 
-.web-page .website-button {
-    display: inline-flex;
+.nike-screen {
+    width: 100%;
+
+    height: 80vh;
+    max-height: 950px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background-color: #000000;
+
+    color: #ffffff;
+
+    font-family: Arial, "Pretendard", sans-serif;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #777777 #111111;
+}
+
+
+.nike-container {
+    width: 92%;
+
+    max-width: 1280px;
+
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   NIKE 헤더
+======================================== */
+
+.nike-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 25px 0;
+}
+
+
+.nike-header>img {
+    width: 110px;
+
+    height: auto;
+}
+
+
+.nike-nav {
+    display: flex;
+
     justify-content: center;
     align-items: center;
 
-    width: 190px;
-    height: 50px;
+    flex-wrap: wrap;
 
-    margin-top: 35px;
+    gap: 32px;
+}
 
+
+.nike-nav span {
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   NIKE 광고 영상
+======================================== */
+
+.nike-visual {
+    margin: 30px 0 55px;
+
+    text-align: center;
+}
+
+
+.nike-visual video {
+    display: block;
+
+    width: 100%;
+    max-width: 800px;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    background-color: #000000;
+}
+
+
+.nike-slogan {
+    margin-top: 30px;
+
+    font-family: "Arial Black", Arial, sans-serif;
+
+    font-size: clamp(45px, 10vw, 150px);
+    font-weight: 900;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.06em;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   NIKE 상품 목록
+======================================== */
+
+.nike-products {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 35px 18px;
+
+    margin-bottom: 70px;
+}
+
+
+.nike-products>li {
+    min-width: 0;
+
+    background-color: #ffffff;
+
+    color: #111111;
+
+    overflow: hidden;
+}
+
+
+/* 상품 이미지 */
+
+.nike-image {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+}
+
+
+.nike-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s;
+}
+
+
+.nike-image:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   상품 상세 정보
+======================================== */
+
+.nike-product-info {
+    padding: 16px 15px 25px;
+}
+
+
+.nike-product-info>span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #e43719;
+}
+
+
+.nike-product-info h4 {
+    margin-bottom: 5px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #111111;
+}
+
+
+.nike-product-info p {
+    margin-bottom: 12px;
+
+    font-size: 14px;
+
+    color: #555555;
+}
+
+
+.nike-product-info strong {
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #111111;
+}
+
+
+.nike-product-info s {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 14px;
+
+    color: #777777;
+}
+
+
+.nike-product-info em {
+    display: inline-block;
+
+    margin-right: 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+    font-style: normal;
+
+    color: #2f8a3b;
+}
+
+
+/* ========================================
+   NIKE 푸터
+======================================== */
+
+.nike-footer {
+    padding: 25px 0;
+
+    border-top: 1px solid #333333;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #aaaaaa;
+}
+
+
+/* ========================================
+   페이지 하단 푸터
+======================================== */
+
+footer {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 35px 0 55px;
+
+    border-top: 1px solid #263b5555;
+}
+
+
+footer a {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 20px;
+
+    background-color: #ffffff40;
+
+    border: 1px solid #ffffff50;
     border-radius: 8px;
-
-    background-color: #e0e6ee;
 
     font-size: 16px;
     font-weight: 500;
 
     color: var(--main-color);
-
-    transition:
-        background-color 0.3s,
-        color 0.3s;
-}
-
-
-/* 버튼 화살표 */
-
-.web-page .website-button::after {
-    content: "↗";
-
-    margin-left: 12px;
-
-    font-size: 18px;
-
-    color: var(--point-color);
-
-    transition:
-        transform 0.3s,
-        color 0.3s;
-}
-
-
-/* 버튼 호버 */
-
-.web-page .website-button[href]:hover {
-    background-color: var(--main-color);
-    color: #fff;
-}
-
-.web-page .website-button[href]:hover::after {
-    transform: translate(4px, -4px);
-
-    color: #a9c7e8;
-}
-
-
-/* 홈페이지 주소 미등록 상태 */
-
-.web-page .website-button[aria-disabled="true"] {
-    opacity: 0.6;
-    cursor: default;
 }
 
 
@@ -524,49 +770,113 @@
    태블릿
 ======================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
 
-    .web-page #Web > h2 {
-        font-size: 45px;
+    header h1 {
+        font-size: 78px;
     }
 
-    .web-page .web-project {
-        gap: 30px;
+
+    .intro {
+        display: block;
     }
 
-    .web-page .web-info {
-        padding: 0;
+
+    .intro h2 {
+        font-size: 46px;
     }
 
-    .web-page .web-mockup {
-        padding: 12px;
+
+    .intro p {
+        margin-top: 12px;
+
+        font-size: 16px;
     }
 
-    .web-page .web-info h3 {
-        font-size: 26px;
+
+    .web-project {
+        margin-top: 60px;
+        margin-bottom: 90px;
     }
 
-    .web-page .project-description {
-        font-size: 15px;
+
+    .project-title h2 {
+        font-size: 32px;
     }
 
-    .web-page .web-detail > div {
-        grid-template-columns: 85px minmax(0, 1fr);
-        gap: 10px;
+
+    .browser-frame {
+        padding: 16px;
     }
 
-    .web-page .web-detail dt,
-    .web-page .web-detail dd {
-        font-size: 15px;
+
+    .portfolio-screen,
+    .nike-screen {
+        height: 70vh;
     }
 
-    .web-page .web-tags {
-        gap: 8px;
+
+    .project-info {
+        gap: 35px;
+
+        padding: 30px;
     }
 
-    .web-page .web-tags > span {
-        font-size: 13px;
-        padding: 7px 12px;
+
+    .project-description p {
+        font-size: 16px;
+    }
+
+
+    .nike-nav {
+        gap: 18px;
+    }
+
+
+    .nike-nav span {
+        font-size: 14px;
+    }
+
+
+    .nike-products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   작은 태블릿
+======================================== */
+
+@media (max-width: 850px) {
+
+    .project-info {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+
+    .nike-header {
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+
+    .nike-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .nike-header>img {
+        width: 85px;
+    }
+
+
+    .nike-nav {
+        gap: 15px;
     }
 
 }
@@ -576,102 +886,487 @@
    모바일
 ======================================== */
 
-@media (max-width: 760px) {
+@media (max-width: 700px) {
 
-    .web-page header > h1 {
-        font-size: 65px;
-        padding: 40px 0;
-        letter-spacing: 4px;
-    }
-
-    .web-page #Web > h2 {
-        font-size: 32px;
-        padding: 30px 0;
-        gap: 12px;
+    header,
+    main,
+    footer {
+        width: 90%;
     }
 
 
-    /* 프로젝트 세로 배치 */
-
-    .web-page .web-project,
-    .web-page .web-project:nth-of-type(even) {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .web-page .web-project:nth-of-type(even) .web-mockup {
-        order: 0;
-    }
-
-    .web-page .web-project:nth-of-type(even) .web-info {
-        order: 1;
-    }
-
-    .web-page .web-project + .web-project {
-        margin-top: 80px;
-        padding-top: 40px;
+    header {
+        padding: 25px 0;
     }
 
 
-    /* 목업 */
+    header h1 {
+        font-size: 54px;
 
-    .web-page .web-mockup {
+        letter-spacing: 2px;
+    }
+
+
+    .intro {
+        padding: 22px 0;
+    }
+
+
+    .intro h2 {
+        font-size: 38px;
+    }
+
+
+    .intro p {
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
+
+    .web-project {
+        margin-top: 45px;
+        margin-bottom: 70px;
+    }
+
+
+    .project-title {
+        margin-bottom: 20px;
+    }
+
+
+    .project-title>span {
+        font-size: 14px;
+    }
+
+
+    .project-title h2 {
+        font-size: 26px;
+    }
+
+
+    /* 브라우저 목업 */
+
+    .browser-frame {
         padding: 10px;
+
         border-radius: 12px;
     }
 
-    .web-page .browser-header {
-        height: 35px;
+
+    .browser-window {
+        border-radius: 8px;
     }
 
-    .web-page .browser-dots {
-        left: 10px;
-        gap: 4px;
+
+    .browser-header {
+        gap: 12px;
+
+        padding: 10px;
     }
 
-    .web-page .browser-dots span {
-        width: 7px;
-        height: 7px;
+
+    .browser-dots {
+        gap: 5px;
     }
 
-    .web-page .browser-address {
-        height: 21px;
+
+    .browser-dots span {
+        width: 8px;
+        height: 8px;
+    }
+
+
+    .browser-address {
+        padding: 7px;
+
         font-size: 11px;
+    }
+
+
+    .portfolio-screen,
+    .nike-screen {
+        height: 65vh;
+    }
+
+
+    .scroll-guide {
+        font-size: 13px;
     }
 
 
     /* 프로젝트 설명 */
 
-    .web-page .project-number {
-        font-size: 13px;
-        letter-spacing: 2px;
+    .project-info {
+        margin-top: 30px;
+
+        padding: 22px;
+
+        gap: 30px;
     }
 
-    .web-page .web-info h3 {
-        font-size: 24px;
+
+    .project-info h3 {
+        margin-bottom: 14px;
+
+        font-size: 20px;
     }
 
-    .web-page .project-category {
-        font-size: 14px;
-    }
 
-    .web-page .project-line {
-        margin: 20px 0;
-    }
-
-    .web-page .project-description {
+    .project-description p {
         font-size: 15px;
+
         line-height: 1.8;
     }
 
-    .web-page .web-detail {
+
+    .tags {
+        gap: 8px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .tags span {
+        font-size: 13px;
+
+        padding: 7px 12px;
+    }
+
+
+    .project-detail li {
+        font-size: 15px;
+    }
+
+
+    /* 나이키 */
+
+    .nike-header {
+        padding: 18px 0;
+    }
+
+
+    .nike-header>img {
+        width: 65px;
+    }
+
+
+    .nike-nav {
+        gap: 10px 15px;
+    }
+
+
+    .nike-nav span {
+        font-size: 12px;
+    }
+
+
+    .nike-visual {
+        margin: 15px 0 30px;
+    }
+
+
+    .nike-slogan {
+        margin-top: 18px;
+
+        font-size: clamp(34px, 10vw, 65px);
+    }
+
+
+    .nike-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 15px 10px;
+
+        margin-bottom: 40px;
+    }
+
+
+    .nike-product-info {
+        padding: 10px;
+    }
+
+
+    .nike-product-info h4 {
+        font-size: 14px;
+    }
+
+
+    .nike-product-info p {
+        font-size: 12px;
+    }
+
+
+    .nike-product-info strong {
+        font-size: 13px;
+    }
+
+
+    .nike-product-info>span {
+        font-size: 12px;
+    }
+
+
+    .nike-product-info em {
+        font-size: 12px;
+    }
+
+
+    /* 푸터 */
+
+    footer {
+        padding: 25px 0 40px;
+    }
+
+
+    footer a {
+        padding: 10px 15px;
+
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================
+   Web 상세페이지 설명 간격 정리
+======================================== */
+
+/* 미리보기 하단 안내 문구 */
+
+.scroll-guide {
+    margin-top: 15px;
+    margin-bottom: 40px;
+}
+
+
+/* 제작 의도 */
+
+.project-description {
+    margin-bottom: 35px;
+}
+
+
+/* 제작 의도 및 사용 기술 제목 */
+
+.project-description h3,
+.project-detail h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+
+    font-size: 21px;
+    font-weight: 600;
+
+    color: var(--main-color);
+}
+
+
+/* 제작 의도 본문 */
+
+.project-description p {
+    margin: 0 0 8px;
+
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    letter-spacing: -0.3px;
+
+    color: var(--sub-color);
+}
+
+
+.project-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 사용 기술 영역 */
+
+.project-detail {
+    margin-top: 30px;
+}
+
+
+/* 사용 기술 태그 */
+
+.project-detail .tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 15px;
+    margin-bottom: 35px;
+}
+
+
+/* 구현 기능 */
+
+.project-detail ul {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+
+/* 모바일 */
+
+@media (max-width: 700px) {
+
+    .scroll-guide {
+        margin-bottom: 30px;
+    }
+
+    .project-description {
+        margin-bottom: 25px;
+    }
+
+    .project-description h3,
+    .project-detail h3 {
+        font-size: 19px;
+
+        margin-bottom: 12px;
+    }
+
+    .project-description p {
+        font-size: 15px;
+
+        line-height: 1.8;
+
+        margin-bottom: 7px;
+    }
+
+    .project-detail {
         margin-top: 25px;
     }
 
-    .web-page .website-button {
-        width: 180px;
-        height: 46px;
-        margin-top: 30px;
+    .project-detail .tags {
+        margin-bottom: 25px;
     }
 
+}
+
+/* ========================================
+   Web 상세페이지 크기 조절
+======================================== */
+
+.web-project {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 65px auto 100px;
+}
+
+
+/* 브라우저 외부 여백 */
+
+.browser-frame {
+    padding: 16px;
+}
+
+
+/* 홈페이지 미리보기 크기 */
+
+.portfolio-screen,
+.nike-screen {
+    height: 600px;
+
+    max-height: 65vh;
+}
+
+
+/* 나이키 내부 콘텐츠 */
+
+.nike-container {
+    width: 90%;
+
+    max-width: 1000px;
+}
+
+
+/* 나이키 영상 */
+
+.nike-visual video {
+    max-width: 650px;
+}
+
+
+/* 나이키 슬로건 */
+
+.nike-slogan {
+    font-size: clamp(40px, 8vw, 100px);
+}
+
+
+/* 프로젝트 제목 */
+
+.project-title h2 {
+    font-size: 32px;
+}
+
+
+/* 상세 설명 */
+
+.project-info {
+    margin-top: 35px;
+
+    padding: 30px;
+
+    gap: 40px;
+}
+
+
+/* 태블릿 */
+
+@media (max-width: 1100px) {
+
+    .portfolio-screen,
+    .nike-screen {
+        height: 500px;
+    }
+
+}
+
+
+/* 모바일 */
+
+@media (max-width: 700px) {
+
+    .web-project {
+        margin: 40px auto 65px;
+    }
+
+    .browser-frame {
+        padding: 10px;
+    }
+
+    .portfolio-screen,
+    .nike-screen {
+        height: 420px;
+    }
+
+    .project-title h2 {
+        font-size: 25px;
+    }
+
+    .project-info {
+        padding: 20px;
+    }
+
+}
+
+.nike-image img {
+    cursor: pointer;
+}
+
+/* 나이키 마우스 포인터 */
+
+.nike-header > img,
+.nike-nav span,
+.nike-image img {
+    cursor: pointer;
 }
