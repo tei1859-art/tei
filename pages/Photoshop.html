@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/photoshop.css">
     <link rel="icon" href="../image/favicon.svg">
+    <script src="../js/scrips.js" defer></script>
 </head>
 
 <body id="top">
@@ -22,14 +23,20 @@
 
         <main>
 
+            <!-- 페이지 소개 -->
+
             <div class="ps-heading">
+
                 <h2>Photoshop</h2>
+
                 <p>
                     Adobe Photoshop을 활용한 이미지 합성,
                     광고 디자인 및 타이포그래피 작업입니다.
                     이미지의 시각적 전달력을 중심으로 구성했습니다.
                 </p>
+
             </div>
+
 
             <!-- 인물과 제품 합성 -->
 
@@ -39,36 +46,98 @@
 
                 <div class="ps-grid">
 
-                    <button class="ps-item" onclick="openWork('movie')">
 
-                        <div class="ps-image">
-                            <img src="../image/Photoshop/movie-original-title-free.webp" alt="영화 포스터">
+                    <!-- 01. 영화 포스터 -->
+
+                    <article class="ps-work">
+
+                        <button class="ps-item" type="button" onclick="openWork('movie')">
+
+                            <div class="ps-image">
+                                <img src="../image/Photoshop/movie-original-title-free.webp" alt="영화 포스터">
+                            </div>
+
+                            <div class="ps-info">
+                                <span>작품 상세 보기</span>
+                                <span>↗</span>
+                            </div>
+
+                        </button>
+
+                        <div class="ps-caption">
+
+                            <small>인물 이미지 합성</small>
+
+                            <h4>Cinematic Exposure</h4>
+
+                            <strong>제작 의도</strong>
+
+                            <p>
+                                인물 이미지의 중첩과 명암 대비를 활용하여
+                                영화 포스터 특유의 분위기와 긴장감을 표현했습니다.
+                                인물의 표정과 실루엣을 중심으로 시각적 깊이감을
+                                전달하고자 했습니다.
+                            </p>
+
+                            <div class="ps-work-tags">
+                                <span>이미지 합성</span>
+                                <span>레이어 마스크</span>
+                                <span>색상 보정</span>
+                            </div>
+
                         </div>
 
-                        <div class="ps-info">
-                            <span>Cinematic Exposure</span>
-                            <span>↗</span>
+                    </article>
+
+
+                    <!-- 02. 니콘 광고 -->
+
+                    <article class="ps-work">
+
+                        <button class="ps-item" type="button" onclick="openWork('nikon')">
+
+                            <div class="ps-image">
+                                <img src="../image/Photoshop/nikon.webp" alt="니콘 광고">
+                            </div>
+
+                            <div class="ps-info">
+                                <span>작품 상세 보기</span>
+                                <span>↗</span>
+                            </div>
+
+                        </button>
+
+                        <div class="ps-caption">
+
+                            <small>제품 광고 디자인</small>
+
+                            <h4>Product Advertising</h4>
+
+                            <strong>제작 의도</strong>
+
+                            <p>
+                                독수리와 카메라 이미지를 결합하여
+                                순간을 포착하는 카메라의 특징을 표현했습니다.
+                                이미지와 광고 문구를 통해 사진이 지닌
+                                기록의 가치를 전달하고자 했습니다.
+                            </p>
+
+                            <div class="ps-work-tags">
+                                <span>광고 디자인</span>
+                                <span>이미지 합성</span>
+                                <span>타이포그래피</span>
+                            </div>
+
                         </div>
 
-                    </button>
-
-                    <button class="ps-item" onclick="openWork('nikon')">
-
-                        <div class="ps-image">
-                            <img src="../image/Photoshop/nikon.webp" alt="니콘 광고">
-
-                        </div>
-
-                        <div class="ps-info">
-                            <span>Product Advertising</span>
-                            <span>↗</span>
-                        </div>
-
-                    </button>
+                    </article>
 
                 </div>
 
             </section>
+
+
+            <!-- 모션블러와 타이포그래피 -->
 
             <section class="ps-section">
 
@@ -76,31 +145,91 @@
 
                 <div class="ps-grid">
 
-                    <button class="ps-item" onclick="openWork('motorcycle', this)">
 
-                        <div class="ps-image">
-                            <img src="../image/Photoshop/speed.webp" alt="오토바이 모션블러">
+                    <!-- 03. 오토바이 모션블러 -->
+
+                    <article class="ps-work">
+
+                        <button class="ps-item" type="button" onclick="openWork('motorcycle')">
+
+                            <div class="ps-image">
+                                <img src="../image/Photoshop/speed.webp" alt="오토바이 모션블러">
+                            </div>
+
+                            <div class="ps-info">
+                                <span>작품 상세 보기</span>
+                                <span>↗</span>
+                            </div>
+
+                        </button>
+
+                        <div class="ps-caption">
+
+                            <small>이미지 보정 및 속도감 표현</small>
+
+                            <h4>Motion Blur</h4>
+
+                            <strong>제작 의도</strong>
+
+                            <p>
+                                오토바이의 형태와 선명도를 유지하면서
+                                배경에 모션블러를 적용하여 역동적인 속도감을
+                                표현했습니다. 타이포그래피를 함께 배치하여
+                                이미지의 움직임과 에너지를 강조했습니다.
+                            </p>
+
+                            <div class="ps-work-tags">
+                                <span>모션블러</span>
+                                <span>이미지 합성</span>
+                                <span>타이포그래피</span>
+                            </div>
+
                         </div>
 
-                        <div class="ps-info">
-                            <span>Motion Blur</span>
-                            <span>↗</span>
+                    </article>
+
+
+                    <!-- 04. 구름 이미지 합성 -->
+
+                    <article class="ps-work">
+
+                        <button class="ps-item" type="button" onclick="openWork('niceday')">
+
+                            <div class="ps-image">
+                                <img src="../image/Photoshop/nice-day.webp" alt="NICE DAY">
+                            </div>
+
+                            <div class="ps-info">
+                                <span>작품 상세 보기</span>
+                                <span>↗</span>
+                            </div>
+
+                        </button>
+
+                        <div class="ps-caption">
+
+                            <small>이미지와 타이포그래피 합성</small>
+
+                            <h4>Photo Compositing</h4>
+
+                            <strong>제작 의도</strong>
+
+                            <p>
+                                구름 이미지와 텍스트를 자연스럽게 결합하여
+                                공간감과 입체감을 표현했습니다.
+                                텍스트의 일부가 구름에 가려지는 구성을 통해
+                                이미지와 타이포그래피의 조화를 강조했습니다.
+                            </p>
+
+                            <div class="ps-work-tags">
+                                <span>레이어 마스크</span>
+                                <span>텍스트</span>
+                                <span>이미지 합성</span>
+                            </div>
+
                         </div>
 
-                    </button>
-
-                    <button class="ps-item" onclick="openWork('niceday', this)">
-
-                        <div class="ps-image">
-                            <img src="../image/Photoshop/nice-day.webp" alt="NICE DAY">
-                        </div>
-
-                        <div class="ps-info">
-                            <span>Photo Compositing</span>
-                            <span>↗</span>
-                        </div>
-
-                    </button>
+                    </article>
 
                 </div>
 
@@ -111,7 +240,7 @@
 
             <dialog id="ps-modal" class="ps-modal">
 
-                <button class="ps-close" onclick="closeWork()">×</button>
+                <button class="ps-close" type="button" onclick="closeWork()">×</button>
 
                 <div class="ps-modal-layout">
 
@@ -133,11 +262,11 @@
 
                         <div class="ps-tabs">
 
-                            <button id="original-tab" onclick="changeImage('original')">
+                            <button id="original-tab" type="button" onclick="changeImage('original')">
                                 원본
                             </button>
 
-                            <button id="result-tab" onclick="changeImage('result')" class="active">
+                            <button id="result-tab" type="button" onclick="changeImage('result')" class="active">
                                 작업물
                             </button>
 
@@ -149,122 +278,181 @@
 
             </dialog>
 
-
-            <script>
-
-                const works = {
-
-                    movie: {
-                        title: "Cinematic Exposure",
-                        description: "이미지 합성과 명암 대비를 활용하여 영화 포스터의 분위기를 표현한 작업입니다.",
-                        tags: ["이미지 합성", "레이어 마스크", "색상 보정"],
-                        original: ["movie.webp"],
-                        result: ["movie-original-title-free.webp"]
-                    },
-
-                    nikon: {
-                        title: "Product Advertising",
-                        description: "독수리와 카메라 이미지를 활용하여 제품의 특징을 시각적으로 전달하는 광고 디자인입니다.",
-                        tags: ["광고 디자인", "이미지 합성", "타이포그래피"],
-                        original: ["camera.webp", "eagle.webp"],
-                        result: ["nikon.webp"]
-                    },
-
-                    motorcycle: {
-                        title: "Motion Blur",
-                        description: "피사체의 형태를 유지하면서 배경에 움직임을 부여하여 속도감을 표현한 작업입니다.",
-                        tags: ["모션블러", "이미지 합성", "타이포그래피"],
-                        original: ["speed1.webp"],
-                        result: ["speed.webp"]
-                    },
-
-                    niceday: {
-                        title: "Photo Compositing",
-                        description: "구름 이미지와 텍스트를 자연스럽게 배치하여 공간감과 입체감을 표현한 작업입니다.",
-                        tags: ["레이어 마스크", "텍스트", "이미지 합성"],
-                        original: ["cloud.webp"],
-                        result: ["nice-day.webp"]
-                    }
-
-                };
-
-                let currentWork = null;
-
-                const modal = document.querySelector("#ps-modal");
+        </main>
 
 
-                function openWork(name) {
+        <!-- 하단 푸터 -->
 
-                    currentWork = works[name];
+        <footer class="ps-footer">
 
-                    document.querySelector("#modal-title").textContent =
-                        currentWork.title;
+            <a href="../index.html#Photoshop" class="back-home">
+                ← 메인으로
+            </a>
 
-                    document.querySelector("#modal-description").textContent =
-                        currentWork.description;
-
-                    document.querySelector("#modal-tags").innerHTML =
-                        currentWork.tags.map(tag =>
-                            `<span>${tag}</span>`
-                        ).join("");
-
-                    changeImage("result");
-
-                    modal.showModal();
-
-                    document.body.style.overflow = "hidden";
-
-                }
+        </footer>
 
 
-                function changeImage(type) {
+        <!-- 상단 이동 버튼 -->
 
-                    if (!currentWork) return;
-
-                    const visual = document.querySelector(".ps-modal-visual");
-
-                    const images = currentWork[type];
-
-                    visual.innerHTML = images.map(file =>
-                        `<img src="../image/Photoshop/${file}" alt="작품 확대">`
-                    ).join("");
-
-                    visual.classList.toggle("multiple-images", images.length > 1);
-
-                    document.querySelector("#original-tab")
-                        .classList.toggle("active", type === "original");
-
-                    document.querySelector("#result-tab")
-                        .classList.toggle("active", type === "result");
-
-                }
+        <a href="#top" class="top-button">
+            <img src="../image/Top.svg" alt="맨 위로 이동">
+        </a>
+    </div>
 
 
-                function closeWork() {
+    <script>
 
-                    modal.close();
+        const works = {
 
-                }
+            movie: {
+                title: "Cinematic Exposure",
+                original: ["movie.webp"],
+                result: ["movie-original-title-free.webp"]
+            },
+
+            nikon: {
+                title: "Product Advertising",
+                original: ["camera.webp", "eagle.webp"],
+                result: ["nikon.webp"]
+            },
+
+            motorcycle: {
+                title: "Motion Blur",
+                original: ["speed1.webp"],
+                result: ["speed.webp"]
+            },
+
+            niceday: {
+                title: "Photo Compositing",
+                original: ["cloud.webp"],
+                result: ["nice-day.webp"]
+            }
+
+        };
 
 
-                modal.addEventListener("close", function () {
+        let currentWork = null;
 
-                    document.body.style.overflow = "";
-
-                });
+        const modal = document.querySelector("#ps-modal");
 
 
-                modal.addEventListener("click", function (event) {
+        /* 작품 확대 */
 
-                    if (event.target === modal) {
+        function openWork(name) {
 
-                        closeWork();
+            currentWork = works[name];
 
-                    }
+            if (!currentWork) return;
 
-                });
+            const cards = document.querySelectorAll(".ps-work");
 
-            </script>
+            const card = Array.from(cards).find(item =>
+                item.querySelector(".ps-caption h4").textContent.trim()
+                === currentWork.title
+            );
+
+            document.querySelector("#modal-title").textContent =
+                currentWork.title;
+
+            modal.classList.toggle("portrait-work", name === "movie");
+
+            if (card) {
+
+                document.querySelector("#modal-description").textContent =
+                    card.querySelector(".ps-caption p").textContent.trim();
+
+                document.querySelector("#modal-tags").innerHTML =
+                    card.querySelector(".ps-work-tags").innerHTML;
+
+            }
+
+            changeImage("original");
+
+            modal.showModal();
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        /* 원본 및 작업물 전환 */
+
+        function changeImage(type) {
+
+            if (!currentWork) return;
+
+            const visual = document.querySelector(".ps-modal-visual");
+
+            const images = currentWork[type];
+
+            visual.innerHTML = images.map(file =>
+                `<img src="../image/Photoshop/${file}" alt="작품 확대">`
+            ).join("");
+
+            visual.classList.toggle(
+                "multiple-images", images.length > 1
+            );
+
+            document.querySelector("#original-tab")
+                .classList.toggle("active", type === "original");
+
+            document.querySelector("#result-tab")
+                .classList.toggle("active", type === "result");
+
+        }
+
+
+        /* 팝업 닫기 */
+
+        function closeWork() {
+
+            modal.close();
+
+        }
+
+
+        modal.addEventListener("close", function () {
+
+            document.body.style.overflow = "";
+
+        });
+
+
+        /* 팝업 외부 클릭 */
+
+        modal.addEventListener("click", function (event) {
+
+            if (event.target === modal) {
+
+                closeWork();
+
+            }
+
+        });
+
+    </script>
+
+<!-- 겨울 시즌 배경 장식 -->
+
+<div class="winter-decoration" aria-hidden="true">
+
+    <!-- 눈 결정 -->
+
+    <span class="winter-crystal">❄</span>
+    <span class="winter-crystal">❅</span>
+    <span class="winter-crystal">❆</span>
+    <span class="winter-crystal">❄</span>
+    <span class="winter-crystal">❅</span>
+    <span class="winter-crystal">❆</span>
+
+    <!-- 내리는 눈 -->
+
+    <span class="winter-snow"></span>
+    <span class="winter-snow"></span>
+    <span class="winter-snow"></span>
+
+</div>
+
 </body>
 
 </html>

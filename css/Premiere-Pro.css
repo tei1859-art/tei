@@ -555,3 +555,112 @@
     }
 
 }
+
+/* ========================================
+   Premiere Pro 상세페이지 글자 색상
+======================================== */
+
+.premiere-page {
+    --main-color: #20354d;
+    --point-color: #476f98;
+    --text-color: #252a31;
+    --sub-color: #30343b;
+}
+
+
+/* Portfolio 로고 */
+
+.premiere-page header h1 {
+    color: #101318;
+}
+
+
+/* 카테고리 및 영상 제목 */
+
+.premiere-page main h2,
+.premiere-page main h3 {
+    color: var(--main-color);
+}
+
+
+/* 영상 분류 */
+
+.premiere-page main small {
+    color: var(--point-color);
+}
+
+
+/* 사용 프로그램 및 제작 정보 제목 */
+
+.premiere-page main h4,
+.premiere-page main dt {
+    color: #344f6c;
+}
+
+
+/* 제작 정보 및 편집 의도 */
+
+.premiere-page main p,
+.premiere-page main dd,
+.premiere-page main li {
+    color: var(--sub-color);
+}
+
+
+/* 사용 기능 태그 */
+
+.premiere-page .tags span {
+    color: var(--point-color);
+    border-color: #476f9855;
+}
+
+
+/* 하단 버튼 */
+
+.premiere-page footer a {
+    color: var(--main-color);
+}
+
+/* ========================================
+   메인으로 이동 버튼
+======================================== */
+
+.premiere-page footer {
+    position: static;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 35px 0 55px;
+    border-top: 1px solid #263b5555;
+}
+
+.premiere-page footer .back-home {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 20px;
+
+    background-color: #ffffff40;
+    border: 1px solid #ffffff50;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    color: #20354d;
+}
+
+@media (max-width: 700px) {
+
+    .premiere-page footer {
+        padding: 25px 0 40px;
+    }
+
+    .premiere-page footer .back-home {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+}

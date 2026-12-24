@@ -19,12 +19,11 @@
 ======================================== */
 
 :root {
-    --main-color: #263b55;
-    --point-color: #58789c;
-    --text-color: #1a1d23;
-    --sub-color: #46576a;
+    --main-color: #20354d;
+    --point-color: #476f98;
+    --text-color: #252a31;
+    --sub-color: #30343b;
 }
-
 
 /* ========================================
    기본 설정
@@ -78,12 +77,12 @@ body {
 
     background:
         radial-gradient(ellipse at 0% 0%,
-            #809fbfb8,
+            #a7bdd5b8,
             transparent 66%),
         radial-gradient(ellipse at 100% 100%,
-            #b3b88fa6,
+            #c4d4e5a6,
             transparent 66%),
-        #f3f4ef;
+        #edf1f5;
 
     background-attachment: fixed;
 
@@ -454,7 +453,7 @@ header h1 a {
 
     line-height: 1.5;
 
-    color: var(--main-color);
+    color: #344f6c;
 }
 
 
@@ -472,43 +471,6 @@ header h1 a {
 
     word-break: keep-all;
 }
-
-
-/* ========================================
-   하단 푸터
-======================================== */
-
-footer {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 35px 0 55px;
-
-    border-top: 1px solid #263b5555;
-}
-
-
-footer a {
-    display: inline-flex;
-
-    justify-content: center;
-    align-items: center;
-
-    padding: 12px 20px;
-
-    background-color: #ffffff40;
-
-    border: 1px solid #ffffff50;
-    border-radius: 8px;
-
-    font-size: 16px;
-    font-weight: 500;
-
-    color: var(--main-color);
-}
-
 
 /* ========================================
    이미지 확대 시 배경 스크롤 방지
@@ -1226,4 +1188,149 @@ body.viewing {
         font-size: 15px;
     }
 
+}
+
+/* ========================================
+   상단 이동 버튼 및 스크롤 진행률
+======================================== */
+
+.top-button {
+    --progress: 0%;
+
+    position: fixed;
+
+    bottom: 50px;
+    right: 20px;
+
+    width: 50px;
+    height: 50px;
+
+    padding: 3px;
+
+    box-sizing: border-box;
+    border: none;
+    border-radius: 50%;
+
+    background: conic-gradient(#567895 var(--progress),
+            #d5dce5 0%);
+
+    z-index: 101;
+}
+
+.top-button>img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+    border: none;
+    border-radius: 50%;
+
+    background-color: #f4f6f8;
+
+    transition: background-color 0.3s;
+}
+
+.top-button:hover>img {
+    background-color: #dce5ef;
+}
+
+.top-button::after {
+    content: attr(data-percent);
+    white-space: nowrap;
+    overflow-wrap: normal;
+
+    position: absolute;
+
+    top: 55px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #344c65;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 모바일 반응형 */
+
+@media (max-width: 760px) {
+
+    .top-button {
+        right: 10px;
+        bottom: 36px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .top-button::after {
+        top: 45px;
+    }
+
+}
+
+/* ========================================
+   메인으로 이동 버튼
+======================================== */
+
+footer .back-home {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 20px;
+
+    background-color: #ffffff40;
+    border: 1px solid #ffffff50;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    color: #20354d;
+}
+
+
+/* 모바일 반응형 */
+
+@media (max-width: 700px) {
+
+    footer .back-home {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+}
+
+/* 겨울 장식 콘텐츠 레이어 보완 */
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* 카테고리 제목 및 설명 위치 보정 */
+
+.illustrator-page .group>h2 {
+    display: block !important;
+    width: 100%;
+    text-align: left !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.illustrator-page .group>p {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
 }

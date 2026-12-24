@@ -1365,8 +1365,236 @@ footer a {
 
 /* 나이키 마우스 포인터 */
 
-.nike-header > img,
+.nike-header>img,
 .nike-nav span,
 .nike-image img {
     cursor: pointer;
+}
+
+/* ========================================
+   Web 상세페이지 배경 및 색상 변경
+======================================== */
+
+:root {
+    --main-color: #344c65;
+    --point-color: #567895;
+    --text-color: #3d5064;
+}
+
+body {
+    background-color: #edf1f6;
+    color: var(--text-color);
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+
+    background-image:
+        radial-gradient(ellipse at 10% 15%,
+            #b0c5dc, transparent 66%),
+        radial-gradient(ellipse at 90% 85%,
+            #d0ddeb, transparent 66%);
+
+    z-index: -1;
+    pointer-events: none;
+
+    animation: backgroundMove 20s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove {
+    0% {
+        transform: translate(-4%, -3%) scale(1);
+    }
+
+    50% {
+        transform: translate(3%, 4%) scale(1.06);
+    }
+
+    100% {
+        transform: translate(5%, -4%) scale(1.1);
+    }
+}
+
+/* ========================================
+   Web 상세페이지 글자 색상
+======================================== */
+
+:root {
+    --main-color: #20354d;
+    --point-color: #476f98;
+    --text-color: #252a31;
+    --sub-color: #30343b;
+}
+
+
+/* Portfolio 로고 */
+
+header h1 {
+    color: #101318;
+}
+
+
+/* 상단 소개 */
+
+.intro h2 {
+    color: var(--main-color);
+}
+
+.intro p {
+    color: var(--sub-color);
+}
+
+
+/* 프로젝트 분류 */
+
+.project-title span {
+    color: var(--point-color);
+}
+
+
+/* 프로젝트명 */
+
+.project-title h2 {
+    color: var(--main-color);
+}
+
+
+/* 제작 의도 및 사용 기술 제목 */
+
+.project-description h3,
+.project-detail h3 {
+    color: #344f6c;
+}
+
+
+/* 제작 의도 본문 */
+
+.project-description p,
+.project-detail li {
+    color: var(--sub-color);
+}
+
+
+/* 사용 기술 태그 */
+
+.project-detail .tags span {
+    color: var(--point-color);
+    border-color: #476f9855;
+}
+
+
+/* 보조 설명 */
+
+.scroll-guide,
+.browser-address {
+    color: #64748b;
+}
+
+
+/* 하단 버튼 */
+
+footer a {
+    color: var(--main-color);
+}
+
+/* ========================================
+   상단 이동 버튼 및 스크롤 진행률
+======================================== */
+
+.top-button {
+    --progress: 0%;
+
+    position: fixed;
+
+    bottom: 50px;
+    right: 20px;
+
+    width: 50px;
+    height: 50px;
+
+    padding: 3px;
+
+    box-sizing: border-box;
+    border: none;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #567895 var(--progress),
+        #d5dce5 0%
+    );
+
+    z-index: 101;
+}
+
+.top-button > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+    border: none;
+    border-radius: 50%;
+
+    background-color: #f4f6f8;
+
+    transition: background-color 0.3s;
+}
+
+.top-button:hover > img {
+    background-color: #dce5ef;
+}
+
+.top-button::after {
+    content: attr(data-percent);
+
+    position: absolute;
+
+    top: 55px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #344c65;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+
+/* 모바일 반응형 */
+
+@media (max-width: 760px) {
+
+    .top-button {
+        right: 10px;
+        bottom: 36px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .top-button::after {
+        top: 45px;
+    }
+
+}
+
+/* 겨울 장식 콘텐츠 레이어 보완 */
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
 }
