@@ -258,24 +258,117 @@
     Photoshop
 ======================================== -->
 
+            <!-- ========================================
+     02. Photoshop
+======================================== -->
+
             <section id="Photoshop">
 
                 <h2>Photoshop</h2>
 
-                <div id="ps-gallery"></div>
+                <div id="ps-main">
+
+                    <!-- 영화 포스터 -->
+
+                    <button type="button" aria-haspopup="dialog"
+                        data-note="두 인물의 얼굴을 한 실루엣 안에 겹치고, 차가운 빛과 따뜻한 빛을 대비시켜 두 사람 사이의 긴장감을 표현했습니다.">
+
+                        <img src="image/Photoshop/movie-original-title-free.webp" alt="경계">
+
+                        <b>Double Exposure</b>
+
+                    </button>
+
+
+                    <!-- 오토바이 모션블러 -->
+
+                    <button type="button" aria-haspopup="dialog"
+                        data-note="라이더는 선명하게 남기고 트랙을 주행 방향으로 흐리게 처리했습니다. 기울어진 제목으로 속도감을 더했습니다.">
+
+                        <img src="image/Photoshop/speed.webp" alt="Dynamic Speed">
+
+                        <b>Motion Blur</b>
+
+                    </button>
+
+
+                    <!-- 니콘 광고 -->
+
+                    <button type="button" aria-haspopup="dialog"
+                        data-note="맹금의 눈빛을 카메라 액정에 한 번 더 담아, 눈앞에서 지나간 순간이 사진으로 남는다는 메시지를 전했습니다.">
+
+                        <img src="image/Photoshop/nikon.webp" alt="순간의 기록">
+
+                        <b>Product Advertising</b>
+
+                    </button>
+
+                </div>
+
 
                 <div class="more-button-wrap">
 
                     <a href="pages/Photoshop.html">
-                        More →
+                        More
                     </a>
 
                 </div>
 
-                
-
             </section>
 
+
+            <!-- Photoshop 작품 확대 팝업 -->
+
+            <dialog id="ps-preview" aria-labelledby="ps-name">
+
+                <div class="ps-panel">
+
+                    <button type="button" aria-label="닫기" autofocus>
+                        ×
+                    </button>
+
+
+                    <!-- 왼쪽 작품 이미지 -->
+
+                    <div class="ps-art">
+                        <img alt="">
+                    </div>
+
+
+                    <!-- 오른쪽 작품 설명 -->
+
+                    <div class="ps-copy" aria-live="polite">
+
+                        <strong></strong>
+
+                        <h3 id="ps-name"></h3>
+
+                        <h4>제작 의도</h4>
+
+                        <p></p>
+
+
+                        <!-- 이전 / 다음 작품 -->
+
+                        <div class="ps-pages">
+
+                            <button type="button">
+                                ← 이전
+                            </button>
+
+                            <span></span>
+
+                            <button type="button">
+                                다음 →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </dialog>
             <!-- =====================================
                 03. Figma
             ====================================== -->

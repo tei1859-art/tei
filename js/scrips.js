@@ -1714,227 +1714,206 @@ categoryLinks.forEach(function (link) {
 
 })();
 
-/* ========================================
-    Photoshop Gallery
-======================================== */
+    ; (() => {
+        function startPhotoshop() {
+            const detail = document.getElementById('ps-collection');
+            const section = document.getElementById('Photoshop');
+            const host = detail || section?.querySelector('#ps-main,#ps-gallery,.home-photoshop') || document.getElementById('ps-main');
+            if (!host) return;
+            initMain(host, (detail ? '../' : '') + 'image/Photoshop/', Boolean(detail));
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startPhotoshop, { once: true });
+        else startPhotoshop();
+        function initMain(host, img, detail) {
+
+
+            /* ========================================
+               작품 정보 및 이미지 설정
+            ======================================== */
+
+            const mainWorks = [
+
+                {
+                    title: "Double Exposure",
+
+                    description: "인물 이미지의 중첩과 명암 대비를 활용하여 영화 포스터 특유의 분위기와 긴장감을 표현했습니다.",
+
+                    tags: [
+                        "이미지 합성",
+                        "레이어 마스크",
+                        "색상 보정"
+                    ],
+
+                    original: [
+                        "movie.webp"
+                    ],
+
+                    result: [
+                        "movie-original-title-free.webp"
+                    ]
+                },
+
+                {
+                    title: "Motion Blur",
+
+                    description: "피사체의 형태를 유지하면서 배경에 움직임을 부여하여 속도감을 표현한 작업입니다.",
+
+                    tags: [
+                        "모션블러",
+                        "이미지 합성",
+                        "타이포그래피"
+                    ],
+
+                    original: [
+                        "speed1.webp"
+                    ],
 
-;(() => {
+                    result: [
+                        "speed.webp"
+                    ]
+                },
 
-    const host = document.getElementById('ps-gallery');
+                {
+                    title: "Product Advertising",
 
-    if (!host || host.children.length) return;
+                    description: "독수리와 카메라 이미지를 활용하여 제품의 특징을 시각적으로 전달하는 광고 디자인입니다.",
 
-    const full = host.hasAttribute('data-full');
+                    tags: [
+                        "광고 디자인",
+                        "이미지 합성",
+                        "타이포그래피"
+                    ],
 
-    const img = (full ? '../' : '') + 'image/Photoshop/';
+                    original: [
+                        "camera.webp",
+                        "eagle.webp"
+                    ],
 
+                    result: [
+                        "nikon.webp"
+                    ]
+                }
 
-    /* ========================================
-        작품 정보 및 제작 의도
-    ======================================== */
+            ];
 
-    const works = [
 
-        [
-            'movie',
+            /* ========================================
+               메인 작품 카드 생성
+            ======================================== */
 
-            '경계',
+            if (detail) mainWorks.push({
+                title: 'Photo Compositing',
+                description: '구름 이미지와 텍스트를 자연스럽게 배치하여 공간감과 입체감을 표현한 작업입니다.',
+                tags: ['레이어 마스크', '텍스트', '이미지 합성'],
+                original: ['cloud.webp'], result: ['nice-day.webp']
+            });
+            if (detail) [mainWorks[1], mainWorks[2]] = [mainWorks[2], mainWorks[1]];
+            if (!detail) host.id = 'ps-main';
+            host.replaceChildren();
+            let grid = host;
+            mainWorks.forEach((work, i) => {
+                if (detail && i % 2 === 0) {
+                    const heading = document.createElement('h3');
+                    heading.textContent = i === 0 ? '인물과 제품 합성' : '모션블러와 타이포그래피';
+                    grid = document.createElement('div');
+                    grid.className = 'ps-work-grid';
+                    host.append(heading, grid);
+                }
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.dataset.psWork = i;
+                card.setAttribute('aria-haspopup', 'dialog');
+                card.innerHTML = `<img src="${img + work.result[0]}" alt="${work.title}"><b>${work.title}</b>`;
+                grid.append(card);
+            });
+            /* 현재 페이지의 Photoshop 팝업만 사용 */
+            document.querySelectorAll('#ps-preview, #ps-final-popup, #home-ps-modal').forEach(node => node.remove());
+            let modal = document.getElementById("ps-preview");
 
-            'Double Exposure',
+            if (!modal) {
 
-            '한 인물의 실루엣에 다른 인물의 표정을 겹쳐 두 사람 사이의 긴장감을 표현했습니다. 차가운 푸른빛과 붉은빛의 대비를 통해 영화 특유의 분위기를 담고자 했습니다.',
+                modal = document.createElement("dialog");
 
-            [
-                ['인물 소스', 'movie']
-            ]
-        ],
+                modal.id = "ps-preview";
 
-        [
-            'nikon',
+                document.body.append(modal);
 
-            '순간의 기록',
+            }
 
-            'Product Advertising',
+            modal.setAttribute("aria-labelledby", "ps-name");
 
-            '맹금의 강렬한 눈빛을 카메라 액정에 한 번 더 담아 찰나의 표정까지 기록하는 카메라의 매력을 표현하고자 했습니다.',
 
-            [
-                ['맹금 사진', 'eagle'],
-                ['카메라 사진', 'camera']
-            ]
-        ],
+            /* ========================================
+               작품 확대 팝업 구성
+            ======================================== */
 
-        [
-            'speed',
+            modal.innerHTML = `
 
-            'Dynamic Speed',
+        <div class="ps-panel">
 
-            'Motion Blur',
+            <button
+                type="button"
+                class="ps-main-close"
+                aria-label="닫기">
+                ×
+            </button>
 
-            '코너를 도는 오토바이의 역동적인 움직임을 표현하고자 했습니다. 라이더는 선명하게 남기고 트랙의 잔상과 기울어진 타이포그래피를 통해 속도감을 강조했습니다.',
 
-            [
-                ['트랙 원본', 'speed']
-            ]
-        ],
+            <!-- 왼쪽 작품 이미지 -->
 
-        [
-            'wow',
+            <div class="ps-art"></div>
 
-            'WOW',
 
-            'Fashion Typography',
+            <!-- 오른쪽 작품 설명 -->
 
-            '인물의 다양한 자세와 타이포그래피를 결합해 패션 화보의 자유로운 분위기를 표현했습니다. 인물과 글자가 앞뒤로 교차하도록 구성해 공간감을 더했습니다.',
+            <div class="ps-copy">
 
-            [
-                ['인물 원본', 'wow']
-            ]
-        ],
+                <strong>PHOTOSHOP</strong>
 
-        [
-            'nice-day',
+                <h3 id="ps-name"></h3>
 
-            'Nice Day',
+                <p class="ps-main-description"></p>
 
-            'Photo Retouching',
 
-            '하늘을 가로지르는 전선을 제거해 구름의 형태를 살렸습니다. 구름 뒤로 글자 일부를 숨겨 타이포그래피가 하늘에 떠 있는 듯한 모습을 표현했습니다.',
+                <!-- 사용 기능 태그 -->
 
-            [
-                ['하늘 원본', 'cloud']
-            ]
-        ],
+                <div class="ps-main-tags"></div>
 
-        [
-            'home',
 
-            'HOME',
+                <!-- 원본 / 작업물 -->
 
-            'Mood Poster',
+                <div class="ps-main-tabs">
 
-            '창문 너머로 들어오는 따뜻한 빛과 두 사람의 어두운 실루엣을 대비시켜 익숙한 공간에서 느껴지는 편안함과 조용한 순간을 담고자 했습니다.',
+                    <button
+                        type="button"
+                        class="ps-main-original">
+                        원본
+                    </button>
 
-            []
-        ],
+                    <button
+                        type="button"
+                        class="ps-main-result active">
+                        작업물
+                    </button>
 
-        [
-            'compose',
+                </div>
 
-            '거리 담기',
 
-            '화면 합성 연습 자료',
+                <!-- 이전 / 다음 작품 -->
 
-            '거리 사진과 휴대폰 사진을 조합한 별도의 합성 예제입니다. 화면 안팎의 선명도 차이를 비교할 수 있습니다.',
+                <div class="ps-pages">
 
-            [
-                ['휴대폰 원본', 'phone'],
-                ['거리 원본', 'city']
-            ]
-        ]
-
-    ];
-
-
-    /* ========================================
-        메인 및 상세페이지 작품 배치
-    ======================================== */
-
-    const list = full
-        ? works
-        : [works[0], works[2], works[1]];
-
-
-    const groups = [
-
-        '인물과 제품 합성',
-
-        '움직임과 타이포그래피',
-
-        '빛과 분위기',
-
-        '화면 합성 연습'
-
-    ];
-
-
-    /* ========================================
-        Photoshop 확대 팝업 생성
-    ======================================== */
-
-    const dlg = document.createElement('dialog');
-
-    dlg.id = 'ps-view';
-
-    dlg.setAttribute('aria-labelledby', 'ps-title');
-
-    dlg.innerHTML = `
-
-        <div class="ps-layout">
-
-            <div class="ps-stage">
-
-                <img draggable="false" alt="">
-
-            </div>
-
-            <div class="ps-info">
-
-                <div class="ps-bar">
-
-                    <button aria-label="이전 작품">
-                        ←
+                    <button type="button" class="ps-main-prev">
+                        ← 이전
                     </button>
 
                     <span></span>
 
-                    <button aria-label="다음 작품">
-                        →
-                    </button>
-
-                    <button aria-label="닫기" autofocus>
-                        ×
+                    <button type="button" class="ps-main-next">
+                        다음 →
                     </button>
 
                 </div>
-
-                <h3 id="ps-title"></h3>
-
-                <h4>제작 의도</h4>
-
-                <p></p>
-
-                <div class="ps-tabs"></div>
-
-                <small aria-live="polite"></small>
-
-                <div class="ps-bar">
-
-                    <button aria-label="축소">
-                        −
-                    </button>
-
-                    <button title="배율 초기화">
-                        100%
-                    </button>
-
-                    <button aria-label="확대">
-                        ＋
-                    </button>
-
-                </div>
-
-                <small>
-
-                    마우스 휠로 확대 및 축소
-                    <br>
-
-                    클릭한 상태로 드래그하여 이동
-                    <br>
-
-                    ← → 작품 이동 · ESC 닫기
-
-                </small>
 
             </div>
 
@@ -1942,625 +1921,295 @@ categoryLinks.forEach(function (link) {
 
     `;
 
-    document.body.append(dlg);
+
+            /* ========================================
+               팝업 요소 선택
+            ======================================== */
+
+            const visual = modal.querySelector(".ps-art");
+
+            const title = modal.querySelector("#ps-name");
+
+            const description =
+                modal.querySelector(".ps-main-description");
+
+            const tags = modal.querySelector(".ps-main-tags");
+
+            const originalBtn =
+                modal.querySelector(".ps-main-original");
+
+            const resultBtn =
+                modal.querySelector(".ps-main-result");
+
+            const prevBtn =
+                modal.querySelector(".ps-main-prev");
+
+            const nextBtn =
+                modal.querySelector(".ps-main-next");
+
+            const closeBtn =
+                modal.querySelector(".ps-main-close");
+
+            const counter =
+                modal.querySelector(".ps-pages span");
 
 
-    /* ========================================
-        팝업 요소 선택
-    ======================================== */
+            let currentIndex = 0;
 
-    const find = selector => dlg.querySelector(selector);
-
-    const stage = find('.ps-stage');
-
-    const photo = find('img');
-
-    const tabs = find('.ps-tabs');
+            let oldOverflow = "";
 
 
-    const [
+            /* ========================================
+               원본 및 작업물 이미지 전환
+            ======================================== */
 
-        prev,
-        next,
-        close,
-        minus,
-        reset,
-        plus
+            function changeImage(type) {
 
-    ] = dlg.querySelectorAll('button');
+                const work = mainWorks[currentIndex];
 
+                const images = work[type];
 
-    let grid;
-
-    let index = 0;
-
-    let z = 1;
-
-    let x = 0;
-
-    let y = 0;
-
-    let drag = null;
-
-    let old;
+                visual.replaceChildren();
 
 
-    /* ========================================
-        작품 카드 생성
-    ======================================== */
+                /* 니콘 원본 이미지 2개 구분 */
 
-    list.forEach(([key, title, type], i) => {
+                visual.classList.toggle(
 
-        if (i === 0 || (full && i % 2 === 0)) {
+                    "ps-multiple-images",
 
-            if (full) {
+                    images.length > 1
 
-                host.insertAdjacentHTML(
-                    'beforeend',
+                );
 
-                    '<h2>' + groups[i / 2] + '</h2>'
+
+                images.forEach(file => {
+
+                    const image = document.createElement("img");
+
+                    image.src = img + file;
+
+                    image.alt = work.title +
+                        (type === "original" ? " 원본" : " 작업물");
+
+                    visual.append(image);
+
+                });
+
+
+                /* 선택 버튼 활성화 */
+
+                originalBtn.classList.toggle(
+                    "active",
+                    type === "original"
+                );
+
+                resultBtn.classList.toggle(
+                    "active",
+                    type === "result"
+                );
+
+                originalBtn.setAttribute(
+                    "aria-pressed",
+                    String(type === "original")
+                );
+
+                resultBtn.setAttribute(
+                    "aria-pressed",
+                    String(type === "result")
                 );
 
             }
 
 
-            grid = document.createElement('div');
+            /* ========================================
+               작품 설명 및 태그 표시
+            ======================================== */
 
-            grid.className = 'ps-grid';
+            function showWork(index) {
+
+                currentIndex =
+                    (index + mainWorks.length) % mainWorks.length;
+
+                const work = mainWorks[currentIndex];
 
 
-            if (full && (i === 0 || i === 4)) {
+                /* 작품 제목 */
 
-                grid.classList.add('ps-tall');
+                title.textContent = work.title;
+
+
+                /* 작품 설명 */
+
+                description.textContent = work.description;
+
+
+                /* 사용 기능 태그 */
+
+                tags.innerHTML = work.tags.map(tag =>
+
+                    `<span>${tag}</span>`
+
+                ).join("");
+
+
+                /* 작품 번호 */
+
+                counter.textContent =
+
+                    String(currentIndex + 1).padStart(2, "0") +
+
+                    " / " +
+
+                    String(mainWorks.length).padStart(2, "0");
+
+
+                /* 항상 작업물 먼저 표시 */
+
+                changeImage("result");
 
             }
 
 
-            if (full && i === 6) {
+            /* ========================================
+               팝업 열기
+            ======================================== */
 
-                grid.classList.add('ps-single');
+            function openWork(index) {
 
-            }
+                showWork(index);
 
+                if (!modal.open) {
 
-            host.append(grid);
+                    oldOverflow =
+                        document.documentElement.style.overflow;
 
-        }
+                    modal.showModal();
 
-
-        const card = document.createElement('button');
-
-        card.type = 'button';
-
-        card.className = 'ps-card';
-
-        card.setAttribute('aria-haspopup', 'dialog');
-
-
-        const file = key === 'compose'
-            ? 'source/compose'
-            : key;
-
-
-        card.innerHTML = `
-
-            <span class="ps-pic">
-
-                <img
-                    loading="lazy"
-                    src="${img}${file}.webp"
-                    alt="${title}"
-                >
-
-            </span>
-
-            <span class="ps-label">
-
-                <b>${type}</b>
-
-                <span aria-hidden="true">↗</span>
-
-            </span>
-
-        `;
-
-
-        card.onclick = () => {
-
-            old = document.documentElement.style.overflow;
-
-            document.documentElement.style.overflow = 'hidden';
-
-            dlg.showModal();
-
-            show(i);
-
-        };
-
-
-        grid.append(card);
-
-    });
-
-
-    /* ========================================
-        작품 정보 및 원본 비교
-    ======================================== */
-
-    function show(i) {
-
-        index = (i + list.length) % list.length;
-
-
-        const [
-
-            key,
-            title,
-            type,
-            desc,
-            sources
-
-        ] = list[index];
-
-
-        find('h3').textContent = title;
-
-        find('h4').textContent =
-            key === 'compose' ? '연습 내용' : '제작 의도';
-
-        find('p').textContent = desc;
-
-
-        find('.ps-bar span').textContent =
-            (index + 1) + ' / ' + list.length;
-
-
-        tabs.replaceChildren();
-
-
-        const ext = ['movie', 'nikon'].includes(key)
-            ? '.webp'
-            : '.gif';
-
-
-        const views = key === 'compose'
-
-            ? [
-
-                [
-                    '합성 예제',
-
-                    'source/compose.webp',
-
-                    '화면 합성 연습 자료입니다.'
-                ]
-
-            ]
-
-            : [
-
-                [
-                    '보정본',
-
-                    key + '.webp',
-
-                    key === 'wow'
-                        ? '글자의 대비를 조정했습니다.'
-                        : '직접 편집한 작업에 AI 보조 보정을 더했습니다.'
-                ],
-
-                [
-                    '직접 편집본',
-
-                    'work/' + key + ext,
-
-                    '추가 보정 전 직접 편집한 작업입니다.'
-                ]
-
-            ];
-
-
-        /* 원본 이미지 추가 */
-
-        for (const [label, file] of sources) {
-
-            views.push([
-
-                label,
-
-                'source/' + file + '.webp',
-
-                '편집에 사용한 소스 이미지입니다.'
-
-            ]);
-
-        }
-
-
-        /* 원본 및 보정본 버튼 생성 */
-
-        for (const [label, path, note] of views) {
-
-            const btn = document.createElement('button');
-
-            btn.type = 'button';
-
-            btn.textContent = label;
-
-
-            btn.onclick = () => {
-
-                for (const b of tabs.children) {
-
-                    b.setAttribute(
-                        'aria-pressed',
-                        String(b === btn)
-                    );
+                    document.documentElement.style.overflow =
+                        "hidden";
 
                 }
 
+                modal.scrollTop = 0;
 
-                photo.src = img + path;
-
-                photo.alt = title + ' · ' + label;
-
-
-                find('small').textContent = note;
+            }
 
 
-                drag = null;
+            /* ========================================
+               원본 버튼
+            ======================================== */
 
-                zoom(1);
+            originalBtn.onclick = function () {
+
+                changeImage("original");
 
             };
 
 
-            tabs.append(btn);
+            /* ========================================
+               작업물 버튼
+            ======================================== */
 
+            resultBtn.onclick = function () {
+
+                changeImage("result");
+
+            };
+
+
+            /* ========================================
+               이전 작품
+            ======================================== */
+
+            prevBtn.onclick = function () {
+
+                showWork(currentIndex - 1);
+
+            };
+
+
+            /* ========================================
+               다음 작품
+            ======================================== */
+
+            nextBtn.onclick = function () {
+
+                showWork(currentIndex + 1);
+
+            };
+
+
+            /* ========================================
+               팝업 닫기
+            ======================================== */
+
+            closeBtn.onclick = function () {
+
+                modal.close();
+
+            };
+
+
+            modal.onclick = function (event) {
+
+                if (event.target === modal) {
+
+                    modal.close();
+
+                }
+
+            };
+
+
+            /* ========================================
+               키보드 방향키 이동
+            ======================================== */
+
+            modal.onkeydown = function (event) {
+
+                if (event.key === "ArrowLeft") {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    showWork(currentIndex - 1);
+
+                }
+
+                if (event.key === "ArrowRight") {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    showWork(currentIndex + 1);
+
+                }
+
+            };
+
+
+            /* ========================================
+               팝업 종료 시 스크롤 복구
+            ======================================== */
+
+            modal.onclose = function () {
+
+                document.documentElement.style.overflow =
+                    oldOverflow;
+
+            };
+
+
+            host.addEventListener('click', event => {
+                const card = event.target.closest('button[data-ps-work]');
+                if (!card || !host.contains(card)) return;
+                event.preventDefault();
+                event.stopPropagation();
+                openWork(Number(card.dataset.psWork));
+            }, true);
         }
 
-
-        tabs.firstChild.click();
-
-
-        dlg.scrollTop = 0;
-
-        find('.ps-info').scrollTop = 0;
-
-    }
-
-
-    /* ========================================
-        이미지 이동 범위 제한
-    ======================================== */
-
-    const clamp = (value, limit) => {
-
-        return Math.max(
-            -limit,
-            Math.min(value, limit)
-        );
-
-    };
-
-
-    /* ========================================
-        이미지 화면 적용
-    ======================================== */
-
-    function paint() {
-
-        const w = stage.clientWidth;
-
-        const h = stage.clientHeight;
-
-
-        const scale = Math.min(
-
-            w / (photo.naturalWidth || 1),
-
-            h / (photo.naturalHeight || 1)
-
-        ) * z;
-
-
-        x = clamp(
-
-            x,
-
-            Math.max(
-                0,
-                (photo.naturalWidth * scale - w) / 2
-            )
-
-        );
-
-
-        y = clamp(
-
-            y,
-
-            Math.max(
-                0,
-                (photo.naturalHeight * scale - h) / 2
-            )
-
-        );
-
-
-        photo.style.transform =
-            `translate(${x}px, ${y}px) scale(${z})`;
-
-
-        reset.textContent =
-            Math.round(z * 100) + '%';
-
-
-        stage.style.cursor = drag
-            ? 'grabbing'
-            : z > 1
-                ? 'grab'
-                : 'default';
-
-    }
-
-
-    /* ========================================
-        이미지 확대 및 축소
-    ======================================== */
-
-    function zoom(n, u = 0, v = 0) {
-
-        const r = Math.min(
-            5,
-            Math.max(1, n)
-        );
-
-
-        x = u + (x - u) * r / z;
-
-        y = v + (y - v) * r / z;
-
-
-        z = r;
-
-
-        paint();
-
-    }
-
-
-    /* ========================================
-        이전 및 다음 작품
-    ======================================== */
-
-    prev.onclick = () => {
-
-        show(index - 1);
-
-    };
-
-
-    next.onclick = () => {
-
-        show(index + 1);
-
-    };
-
-
-    /* ========================================
-        팝업 닫기
-    ======================================== */
-
-    close.onclick = () => {
-
-        dlg.close();
-
-    };
-
-
-    dlg.onclose = () => {
-
-        document.documentElement.style.overflow = old;
-
-        drag = null;
-
-    };
-
-
-    dlg.onclick = event => {
-
-        if (event.target === dlg) {
-
-            dlg.close();
-
-        }
-
-    };
-
-
-    /* ========================================
-        키보드 방향키 및 ESC
-    ======================================== */
-
-    dlg.onkeydown = event => {
-
-        if (event.key === 'Escape') {
-
-            event.stopPropagation();
-
-        }
-
-
-        if (
-
-            event.key === 'ArrowLeft' ||
-
-            event.key === 'ArrowRight'
-
-        ) {
-
-            event.stopPropagation();
-
-            event.preventDefault();
-
-
-            show(
-
-                index +
-
-                (event.key === 'ArrowLeft' ? -1 : 1)
-
-            );
-
-
-            close.focus();
-
-        }
-
-    };
-
-
-    /* ========================================
-        확대 축소 버튼
-    ======================================== */
-
-    minus.onclick = () => {
-
-        zoom(z / 1.25);
-
-    };
-
-
-    plus.onclick = () => {
-
-        zoom(z * 1.25);
-
-    };
-
-
-    reset.onclick = () => {
-
-        zoom(1);
-
-    };
-
-
-    /* ========================================
-        마우스 휠 확대
-    ======================================== */
-
-    stage.addEventListener('wheel', event => {
-
-        event.preventDefault();
-
-
-        const bounds = stage.getBoundingClientRect();
-
-
-        zoom(
-
-            z * (
-
-                event.deltaY < 0
-
-                    ? 1.15
-
-                    : 1 / 1.15
-
-            ),
-
-            event.clientX -
-            bounds.x -
-            bounds.width / 2,
-
-            event.clientY -
-            bounds.y -
-            bounds.height / 2
-
-        );
-
-    }, {
-
-        passive: false
-
-    });
-
-
-    /* ========================================
-        마우스 클릭 드래그 이동
-    ======================================== */
-
-    stage.onpointerdown = event => {
-
-        if (
-
-            z <= 1 ||
-
-            event.button !== 0 ||
-
-            drag
-
-        ) return;
-
-
-        stage.setPointerCapture(event.pointerId);
-
-
-        drag = [
-
-            event.clientX - x,
-
-            event.clientY - y,
-
-            event.pointerId
-
-        ];
-
-
-        paint();
-
-    };
-
-
-    stage.onpointermove = event => {
-
-        if (
-
-            !drag ||
-
-            drag[2] !== event.pointerId
-
-        ) return;
-
-
-        x = event.clientX - drag[0];
-
-        y = event.clientY - drag[1];
-
-
-        paint();
-
-    };
-
-
-    stage.onlostpointercapture = () => {
-
-        drag = null;
-
-        paint();
-
-    };
-
-
-    /* ========================================
-        이미지 로딩 및 화면 크기 변경
-    ======================================== */
-
-    photo.onload = paint;
-
-
-    new ResizeObserver(paint).observe(stage);
-
-
-})();
+    })();

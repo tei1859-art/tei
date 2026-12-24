@@ -3621,121 +3621,887 @@ body.ill-open {
 }
 
 /* ========================================
-   메인 Photoshop 갤러리
+   02. Photoshop
+   메인 작품 갤러리
 ======================================== */
 
-#Photoshop #ps-gallery {
-    display: block;
+#ps-main {
+    display: grid;
+
+    grid-template-columns: 1.12fr 1fr;
+
+    gap: 18px;
+
     width: 100%;
-    max-width: 1280px;
+    max-width: 1080px;
+
     margin: 0 auto;
-    padding: 0;
-    border: none;
-    background: transparent;
 }
 
-/* 갤러리 내부 전체 영역 */
 
-#Photoshop #ps-gallery > div {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    border: none;
-    background: transparent;
-}
+/* 작품 카드 */
 
-/* 개별 작품 카드 */
-
-#Photoshop #ps-gallery button {
+#ps-main>button {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    width: 100%;
-    min-width: 0;
-    padding: 18px;
+
     gap: 12px;
+
+    min-width: 0;
+
+    padding: 14px;
+
+    background: #ffffff30;
+
     border: 1px solid #ffffff80;
-    border-radius: 15px;
-    background: #ffffff20;
+    border-radius: 16px;
+
     color: inherit;
-    font-family: inherit;
-    overflow: hidden;
-    cursor: pointer;
+    font: inherit;
+
+    cursor: zoom-in;
 }
+
+
+/* 왼쪽 대표 작품 */
+
+#ps-main>button:first-child {
+    grid-row: span 2;
+}
+
 
 /* 작품 이미지 */
 
-#Photoshop #ps-gallery img {
+#ps-main img {
     display: block;
+
     width: 100%;
     height: auto;
-    object-fit: contain;
+
     border-radius: 6px;
 }
 
+
 /* 작품 제목 */
 
-#Photoshop #ps-gallery button span {
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.5;
-    color: inherit;
+#ps-main b {
+    width: 100%;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    text-align: center;
 }
 
-/* 모바일 */
+#ps-main b::after {
+    content: " ↗";
+}
 
-@media (max-width: 600px) {
 
-    #Photoshop #ps-gallery {
-        width: 100%;
+/* ========================================
+   Photoshop 작품 확대 팝업
+======================================== */
+
+
+/* 팝업 실행 시 스크롤 방지 */
+
+html:has(#ps-preview[open]) {
+    overflow: hidden;
+}
+
+
+/* 팝업 전체 */
+
+#ps-preview {
+    width: min(1400px, 94vw);
+
+    max-width: none;
+    max-height: 92dvh;
+
+    margin: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #f7f9fa;
+
+    color: #263b55;
+
+    text-align: left;
+
+    overflow: auto;
+}
+
+
+/* 팝업 뒷배경 */
+
+#ps-preview::backdrop {
+    background: #121c26e6;
+}
+
+
+/* 팝업 내부 레이아웃 */
+
+#ps-preview .ps-panel {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 3fr) minmax(300px, 1fr);
+}
+
+
+/* ========================================
+   왼쪽 작품 이미지
+======================================== */
+
+#ps-preview .ps-art {
+    display: grid;
+    place-items: center;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: #e4ebee;
+}
+
+#ps-preview img {
+    display: block;
+
+    width: 100%;
+    height: 82dvh;
+
+    object-fit: contain;
+}
+
+
+/* ========================================
+   오른쪽 작품 설명
+======================================== */
+
+#ps-preview .ps-copy {
+    align-self: center;
+
+    padding: 54px 30px;
+
+    word-break: keep-all;
+}
+
+
+/* 영문 카테고리 */
+
+#ps-preview strong {
+    display: block;
+
+    color: #607e98;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* 작품 제목 */
+
+#ps-preview h3 {
+    margin: 12px 0 32px;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: #263b55;
+}
+
+
+/* 제작 의도 제목 */
+
+#ps-preview h4 {
+    margin: 0 0 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #263b55;
+}
+
+
+/* 제작 의도 내용 */
+
+#ps-preview p {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: #263b55;
+
+    word-break: keep-all;
+}
+
+
+/* ========================================
+   이전 / 다음 작품
+======================================== */
+
+#ps-preview .ps-pages {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 40px;
+    padding-top: 20px;
+
+    border-top: 1px solid #263b5530;
+
+    font-size: 14px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 작품 번호 */
+
+#ps-preview .ps-pages span {
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    color: #64748b;
+}
+
+
+/* 버튼 공통 */
+
+#ps-preview button {
+    background: transparent;
+
+    border: none;
+
+    padding: 6px 0;
+
+    color: inherit;
+
+    font: inherit;
+
+    cursor: pointer;
+}
+
+
+/* 닫기 버튼 */
+
+#ps-preview .ps-panel>button {
+    position: absolute;
+
+    top: 14px;
+    right: 16px;
+
+    width: 36px;
+
+    padding: 0;
+
+    font-size: 26px;
+    line-height: 36px;
+
+    z-index: 10;
+}
+
+
+/* ========================================
+   태블릿 및 모바일
+======================================== */
+
+@media (max-width: 760px) {
+
+    #ps-main {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
     }
 
-    #Photoshop #ps-gallery button {
+    #ps-main>button:first-child {
+        grid-row: auto;
+    }
+
+    #ps-main>button {
         padding: 12px;
     }
 
-    #Photoshop #ps-gallery button span {
+    #ps-main b {
         font-size: 14px;
+    }
+
+    #ps-preview .ps-panel {
+        grid-template-columns: 1fr;
+    }
+
+    #ps-preview .ps-art {
+        padding: 50px 14px 14px;
+    }
+
+    #ps-preview img {
+        height: 42dvh;
+    }
+
+    #ps-preview .ps-copy {
+        padding: 22px;
+    }
+
+    #ps-preview h3 {
+        margin: 8px 0 18px;
+
+        font-size: 22px;
+    }
+
+    #ps-preview p {
+        font-size: 14px;
+    }
+
+    #ps-preview .ps-pages {
+        margin-top: 20px;
+
+        padding-top: 12px;
     }
 
 }
 
-#Photoshop #ps-gallery button {
+/* ========================================
+   메인 Photoshop 팝업 설명 영역 시작
+======================================== */
+
+#ps-preview .ps-copy {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    gap: 12px;
+
+    min-width: 0;
+
+    padding: 40px 30px;
+
+    background: #f1f3f5;
+
+    color: #182333;
+
+    text-align: left;
 }
 
-#Photoshop #ps-gallery button img {
-    flex: none;
+
+/* PHOTOSHOP 카테고리 */
+
+#ps-preview .ps-copy>strong {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #64748b;
+}
+
+
+/* 작품 제목 */
+
+#ps-preview #ps-name {
+    margin: 0 0 22px;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    color: #182333;
+}
+
+
+/* 작품 설명 */
+
+#ps-preview .ps-main-description {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    word-break: keep-all;
+
+    color: #182333;
+}
+
+
+/* ========================================
+   사용 기능 태그
+======================================== */
+
+#ps-preview .ps-copy .ps-main-tags {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-self: center;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 30px;
+}
+
+#ps-preview .ps-main-tags span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 30px;
+
+    background: transparent;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #182333;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   원본 / 작업물 버튼 중앙 정렬
+======================================== */
+
+#ps-preview .ps-copy .ps-main-tabs {
+    align-self: center;
+    box-sizing: border-box;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 8px;
+
+    margin: 25px auto 0;
+
+    padding: 0;
+}
+
+#ps-preview .ps-main-tabs button {
+    flex: 0 1 100px;
+
+    height: 40px;
+
+    padding: 0 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: #334155;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+
+    cursor: pointer;
+}
+
+
+/* 선택된 버튼 */
+
+#ps-preview .ps-main-tabs button.active {
+    background: #182333;
+
+    border-color: #182333;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   원본 및 작업물 이미지 중앙 정렬
+======================================== */
+
+#ps-preview .ps-art {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: #e4ebee;
+}
+
+#ps-preview .ps-art img {
+    display: block;
+
+    width: 100%;
+    height: 78dvh;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* 니콘 카메라 및 독수리 원본 */
+
+#ps-preview .ps-art.ps-multiple-images {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 24px;
+
+    min-height: 78dvh;
+}
+
+#ps-preview .ps-art.ps-multiple-images img {
+    width: calc(50% - 12px);
+
+    max-width: 320px;
+    height: 320px;
+
+    object-fit: contain;
+
+    object-position: center;
+}
+
+
+/* ========================================
+   이전 / 다음 작품
+======================================== */
+
+#ps-preview .ps-pages {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+
+    margin-top: 40px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #263b5530;
+}
+
+
+/* ========================================
+   모바일 및 태블릿
+======================================== */
+
+@media (max-width: 760px) {
+
+    #ps-preview .ps-copy {
+        padding: 24px;
+    }
+
+    #ps-preview #ps-name {
+        font-size: 24px;
+    }
+
+    #ps-preview .ps-main-description {
+        font-size: 14px;
+    }
+
+    #ps-preview .ps-main-tags {
+        gap: 6px;
+
+        margin-top: 20px;
+    }
+
+    #ps-preview .ps-main-tags span {
+        padding: 7px 12px;
+
+        font-size: 12px;
+    }
+
+    #ps-preview .ps-main-tabs {
+        justify-content: center;
+
+        margin-top: 20px;
+    }
+
+    #ps-preview .ps-art {
+        padding: 45px 16px 16px;
+    }
+
+    #ps-preview .ps-art img {
+        height: 42dvh;
+    }
+
+    #ps-preview .ps-art.ps-multiple-images {
+        min-height: 42dvh;
+
+        gap: 12px;
+    }
+
+    #ps-preview .ps-art.ps-multiple-images img {
+        width: calc(50% - 6px);
+
+        height: 200px;
+    }
+
+}
+
+
+/* ========================================
+   메인 Photoshop 팝업 설명 영역 끝
+======================================== */
+/* Photoshop 원본과 작업물 중앙 정렬 */
+#ps-preview .ps-copy .ps-main-tabs>button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 100px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#ps-preview .ps-art.ps-multiple-images img {
+    min-width: 0;
+    object-position: center;
+}
+
+#ps-view .ps-info .ps-tabs,
+#ps-modal .ps-modal-info .ps-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 25px auto 0;
+    padding: 0;
+    gap: 10px;
+}
+
+/* Photoshop 상세페이지 */
+.container.ps-detail-wrap {
+    width: min(94%, 1530px);
+    margin: auto
+}
+
+.ps-detail-wrap .ps-introduction,
+.ps-detail-wrap footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-block: 1px solid #263b5566;
+    padding: 24px 0;
+    line-height: 1.7
+}
+
+.ps-detail-wrap .ps-introduction h2 {
+    font-size: 36px
+}
+
+#ps-collection h3 {
+    margin: 40px 0 18px;
+    font-size: 22px
+}
+
+#ps-collection .ps-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 45px
+}
+
+#ps-collection button {
+    background: #ffffff25;
+    color: inherit;
+    padding: 16px;
+    border: 1px solid #ffffff80;
+    border-radius: 14px;
+    font: inherit;
+    cursor: zoom-in
+}
+
+#ps-collection img {
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    aspect-ratio: 4/3;
+    object-fit: contain
 }
 
-#Photoshop #ps-gallery button span {
-    flex: none;
-    margin: 0;
-    font-size: 17px;
-    font-weight: 500;
+#ps-collection b {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px
 }
 
-#Photoshop #ps-gallery > div {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: stretch;
+#ps-collection b:after {
+    content: '↗'
 }
 
-#Photoshop #ps-gallery button {
+#ps-preview .ps-copy {
+    min-width: 0
+}
+
+#ps-preview .ps-panel .ps-copy .ps-main-tags,
+#ps-preview .ps-panel .ps-copy .ps-main-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+    margin: 24px auto 0;
+    padding: 0
+}
+
+#ps-preview .ps-copy .ps-main-tags span {
+    padding: 7px 11px
+}
+
+#ps-preview .ps-panel .ps-art {
+    min-width: 0;
+    min-height: 0;
+    height: 82dvh
+}
+
+#ps-preview .ps-panel .ps-art img {
+    max-height: 100%;
+    object-fit: contain
+}
+
+@media(max-width:768px) {
+    #ps-preview .ps-panel {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    #ps-preview .ps-panel .ps-art {
+        height: 39dvh;
+        padding: 40px 14px 8px
+    }
+
+    #ps-preview .ps-panel .ps-copy {
+        padding: 18px
+    }
+
+    #ps-preview .ps-panel .ps-copy .ps-main-tags,
+    #ps-preview .ps-panel .ps-copy .ps-main-tabs {
+        margin-top: 14px
+    }
+
+    #ps-preview .ps-pages {
+        padding-top: 12px;
+        margin-top: 18px
+    }
+
+    #ps-collection .ps-work-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Photoshop 팝업 오른쪽 설명 영역 정리 */
+#ps-preview .ps-panel .ps-copy {
+    align-self: stretch;
+    /* 팝업 높이를 꽉 채움 */
+    justify-content: center;
+    background: #f7f9fa;
+}
+
+#ps-preview .ps-panel .ps-copy .ps-main-tags,
+#ps-preview .ps-panel .ps-copy .ps-main-tabs {
+    justify-content: flex-start;
+    /* 제목·설명과 왼쪽 맞춤 */
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#ps-preview .ps-panel .ps-copy .ps-main-tabs>button {
+    flex: 1;
+    /* 원본·작업물 버튼 너비 균등 */
+    min-height: 40px;
+}
+
+/* 이전·다음 버튼 여백과 선택 표시 */
+#ps-preview .ps-panel .ps-pages > button {
+    padding: 8px 12px;
+    margin: 0 -12px;              /* 글자 위치는 위 내용과 그대로 맞춤 */
+    border-radius: 6px;
+}
+
+#ps-preview .ps-panel .ps-pages > button:hover {
+    background: #e8edf1;
+}
+
+#ps-preview .ps-panel .ps-pages > button:focus {
+    outline: none;
+}
+
+#ps-preview .ps-panel .ps-pages > button:focus-visible {
+    outline: 2px solid #64748b;   /* 키보드로 이동할 때만 표시 */
+}
+
+/* 설명 폭과 태그 모양 다듬기 */
+#ps-preview .ps-panel .ps-copy .ps-main-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #475569;
+}
+
+#ps-preview .ps-panel .ps-copy .ps-main-tags span {
+    border: none;                 /* 태그는 버튼처럼 안 보이게 */
+    background: #e8edf1;
+    color: #475569;
+}
+
+#ps-preview .ps-panel .ps-copy .ps-main-tabs {
+    margin-top: 32px;
+}
+
+/* 태그를 버튼과 같은 중심에 정렬 */
+#ps-preview .ps-panel .ps-copy .ps-main-tags {
     justify-content: center;
 }
 
-#Photoshop #ps-gallery button img {
+/* 상세페이지 팝업: 태그·버튼 정렬 */
+#ps-modal .ps-modal-info .ps-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+#ps-modal .ps-modal-info .ps-tabs {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+#ps-modal .ps-modal-info .ps-tabs button {
+    flex: 1;
+    min-height: 40px;
+    margin: 0;
 }
