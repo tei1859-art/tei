@@ -1,0 +1,287 @@
+@charset "utf-8";
+
+/* ========================================
+   Figma 메인페이지
+======================================== */
+
+.figma-main-intro {
+  margin: 0 0 36px;
+  text-align: left;
+}
+
+.figma-main-intro h3 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #20364c;
+  margin-bottom: 12px;
+}
+
+.figma-main-intro p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #53677b;
+}
+
+bakery-order {
+  display: block;
+  width: 100%;
+}
+
+/* ========================================
+   Figma 상세페이지
+======================================== */
+
+.figma-page .container {
+  width: min(1530px, 92%);
+  margin: 0 auto;
+}
+
+.figma-page #Figma {
+  margin-bottom: 120px;
+}
+
+.figma-page #Figma > h2 {
+  font-size: 60px;
+  font-weight: 500;
+  text-align: center;
+  padding: 60px 0 80px;
+  color: #20364c;
+}
+
+/* ========================================
+   프로젝트 소개
+======================================== */
+
+.figma-project {
+  margin-bottom: 90px;
+  text-align: left;
+}
+
+.figma-project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(45, 75, 105, 0.18);
+}
+
+.figma-label,
+.figma-flow-title > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #587b9b;
+  margin-bottom: 15px;
+}
+
+.figma-project-head h3 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  color: #20364c;
+}
+
+.figma-project-head h3 span {
+  font-size: 23px;
+  font-weight: 400;
+  color: #587086;
+  margin-left: 15px;
+}
+
+/* 프로토타입 버튼 */
+
+.figma-prototype {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 28px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(75, 105, 135, 0.16);
+  border-radius: 10px;
+  color: #284660;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ========================================
+   프로젝트 정보
+======================================== */
+
+.figma-project-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 100px;
+  padding: 35px 0;
+}
+
+.figma-project-info h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #638099;
+  margin-bottom: 10px;
+}
+
+.figma-project-info p {
+  font-size: 17px;
+  font-weight: 500;
+  color: #20364c;
+}
+
+/* ========================================
+   기획 의도 및 디자인 방향
+======================================== */
+
+.figma-description {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px;
+  margin-top: 25px;
+}
+
+.figma-description h4 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #20364c;
+  margin-bottom: 15px;
+}
+
+.figma-description p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #4e6378;
+  word-break: keep-all;
+}
+
+/* ========================================
+   사용자 흐름
+======================================== */
+
+.figma-flow-title {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.figma-flow-title h3 {
+  font-size: 32px;
+  font-weight: 600;
+  color: #20364c;
+  margin-bottom: 12px;
+}
+
+.figma-flow-title p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #5a7086;
+}
+
+/* ========================================
+   화면별 디자인 설명
+======================================== */
+
+.figma-design {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 55px;
+  text-align: left;
+}
+
+.figma-design article {
+  padding: 25px 12px 0;
+  border-top: 1px solid rgba(50, 80, 110, 0.2);
+}
+
+.figma-design article span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6489a9;
+  margin-bottom: 12px;
+}
+
+.figma-design article h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #20364c;
+  margin-bottom: 14px;
+}
+
+.figma-design article p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #536b80;
+  word-break: keep-all;
+}
+
+/* ========================================
+   푸터
+======================================== */
+
+.figma-page footer {
+  text-align: center;
+  padding: 30px 0 80px;
+}
+
+.figma-page .back-home {
+  color: #365976;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* ========================================
+   반응형
+======================================== */
+
+@media (max-width: 1100px) {
+  .figma-design {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figma-description {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .figma-page #Figma > h2 {
+    font-size: 42px;
+    padding: 40px 0 55px;
+  }
+
+  .figma-project-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .figma-project-head h3 {
+    font-size: 28px;
+  }
+
+  .figma-project-head h3 span {
+    display: block;
+    margin: 10px 0 0;
+    font-size: 19px;
+  }
+
+  .figma-project-info {
+    gap: 25px 45px;
+  }
+
+  .figma-description,
+  .figma-design {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .figma-project {
+    margin-bottom: 60px;
+  }
+
+  .figma-flow-title h3 {
+    font-size: 26px;
+  }
+}
