@@ -1712,7 +1712,7 @@ categoryLinks.forEach(function (link) {
     {
       name: "후레쉬크림샌드빵",
       price: 4800,
-      img: "#image1.png",
+      img: "image1.png",
       description:
         "부드럽고 달콤한 크림을 먹기 좋은 크기로 샌드한 간식용 후레쉬크림샌드빵",
     },
@@ -1720,7 +1720,7 @@ categoryLinks.forEach(function (link) {
     {
       name: "갈릭고구마페스츄리",
       price: 3800,
-      img: "#image2.png",
+      img: "image2.png",
       description:
         "겹겹이 바삭한 페스츄리에 달콤한 고구마 앙금과 마늘 풍미를 더한 빵",
     },
@@ -1728,14 +1728,14 @@ categoryLinks.forEach(function (link) {
     {
       name: "흑임자베이글",
       price: 6000,
-      img: "#image3.png",
+      img: "image3.png",
       description: "고소한 흑임자의 풍미를 담은 쫄깃한 베이글",
     },
 
     {
       name: "카페모카빵",
       price: 4500,
-      img: "#image4.png",
+      img: "image4.png",
       description: "커피의 향과 달콤한 풍미를 담은 카페모카빵",
     },
   ];
@@ -1974,7 +1974,7 @@ categoryLinks.forEach(function (link) {
 
                     <img
                         class="fg-store-image"
-                        src="${image("#headerimage.png")}"
+                        src="${image("headerimage.png")}"
                         alt="단짠 베이커리 매장">
 
                     <div class="fg-store">
